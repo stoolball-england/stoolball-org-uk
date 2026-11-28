@@ -138,40 +138,16 @@ if (!$SkipPlaywright) {
 # Copy changes to the .UmbracoCloud deployment repository
 Copy-Item $projectRoot\.umbraco $cloudRoot
 
-# Delete files from the Umbraco Cloud repository that are obsolete since the upgrade from Umbraco 13 to Umbraco 17.
-# The copy below only adds and updates files, so it would leave these behind. Old views would override the ones that
-# Umbraco 17 packages compile in, and old App_Plugins files would conflict with the static web assets of the packages.
-# This section can be removed after a successful deployment of the Umbraco 17 upgrade.
-$obsoletePaths =
-    # AngularJS backoffice extensions, replaced by Stoolball.Umbraco.Backoffice
-    "src\Stoolball.Web\App_Plugins\Stoolball.BlockEditors",
-    "src\Stoolball.Web\App_Plugins\Stoolball.PropertyEditors",
-    "src\Stoolball.Web\App_Plugins\Stoolball.UmbracoForms\EmailField.html",
-    # Files copied into the project by Umbraco 13 packages, which Umbraco 17 packages serve or compile in themselves
-    "src\Stoolball.Web\App_Plugins\Skybrud.Umbraco.Redirects",
-    "src\Stoolball.Web\App_Plugins\uSync.Forms",
-    "src\Stoolball.Web\umbraco\UmbracoWebsite",
-    "src\Stoolball.Web\Views\Partials\Forms\Themes\default",
-    "src\Stoolball.Web\Views\Partials\Forms\Themes\bootstrap3-horizontal",
-    "src\Stoolball.Web\Views\Partials\Forms\Export",
-    "src\Stoolball.Web\Views\Partials\Forms\Emails\Example-Template.cshtml",
-    # Macros were removed in Umbraco 14
-    "src\Stoolball.Web\Views\MacroPartials",
-    "src\Stoolball.Web\umbraco\Deploy\Revision\macro__480075d73f9d4190935611978ddbb8cf.uda"
-foreach ($obsoletePath in $obsoletePaths) {
-    $fullPath = Join-Path $cloudRoot -ChildPath $obsoletePath
-    if (Test-Path $fullPath) {
-        Write-Host "Deleting obsolete $obsoletePath"
-        Remove-Item $fullPath -Recurse -Force
-    }
-}
-
 # The same version is used for every folder so that it can be found on production to show when the deployment has finished
 $version = (Get-Random).ToString()
 foreach ($folder in $foldersToCopy) {
     $folderPath = Resolve-Path (Join-Path $projectRoot -ChildPath $folder)
 
-    Get-ChildItem -Recurse $cloudRoot\src\$folder\*.cs | Remove-Item
+    # Delete the C# files so that any removed from this repository are removed from Umbraco Cloud too.
+    # A folder copied for the first time does not exist yet in the Umbraco Cloud repository.
+    if (Test-Path $cloudRoot\src\$folder) {
+        Get-ChildItem -Recurse $cloudRoot\src\$folder\*.cs | Remove-Item
+    }
 
     robocopy $folderPath $cloudRoot\src\$folder `
         /IF *.cs *.csproj *.cshtml *.uda *.css *.html *.js package.manifest umbraco-package.json en-*.xml *.png *.gif *.jpg *.svg *.ico *.woff *.woff2 *.lic *.sql appsettings.json appsettings.Production.json compilerconfig.json web.release.config robots.txt `
