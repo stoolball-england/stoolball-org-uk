@@ -1,7 +1,7 @@
 {
   "Name": "Label (decimal)",
-  "Alias": "",
   "EditorAlias": "Umbraco.Label",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Label",
   "DatabaseType": "Decimal",
   "Configuration": {
     "umbracoDataValueType": "DECIMAL"
@@ -9,5 +9,5 @@
   "Udi": "umb://data-type/8f1ef1e19de440d3a0726673f631ca64",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

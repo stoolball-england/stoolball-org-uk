@@ -1,30 +1,29 @@
 {
   "Name": "Email content",
-  "Alias": "",
-  "EditorAlias": "Umbraco.TinyMCE",
+  "EditorAlias": "Umbraco.RichText",
+  "EditorUiAlias": "Umb.PropertyEditorUi.TinyMCE",
   "Configuration": {
-    "editor": {
-      "toolbar": [
-        "ace",
-        "removeformat",
-        "bold",
-        "bullist",
-        "numlist",
-        "link"
-      ],
-      "stylesheets": [],
-      "maxImageSize": 500,
-      "mode": "classic",
-      "dimensions": {
-        "height": 200
-      }
-    },
+    "umbMigrationV14": "2026-11-16T21:31:56.3400469\u002B00:00",
     "useLiveEditing": false,
     "hideLabel": false,
-    "ignoreUserStartNodes": false
+    "ignoreUserStartNodes": false,
+    "toolbar": [
+      "sourcecode",
+      "removeformat",
+      "bold",
+      "bullist",
+      "numlist",
+      "link"
+    ],
+    "mode": "Classic",
+    "maxImageSize": 500,
+    "dimensions": {
+      "width": null,
+      "height": 200
+    }
   },
   "Udi": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

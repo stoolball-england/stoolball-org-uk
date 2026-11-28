@@ -1,11 +1,11 @@
 {
   "Name": "Textstring",
-  "Alias": "",
   "EditorAlias": "Umbraco.TextBox",
+  "EditorUiAlias": "Umb.PropertyEditorUi.TextBox",
   "DatabaseType": "Nvarchar",
   "Configuration": {},
   "Udi": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

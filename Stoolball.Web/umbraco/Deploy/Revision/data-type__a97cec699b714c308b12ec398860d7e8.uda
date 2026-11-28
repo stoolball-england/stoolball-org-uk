@@ -1,7 +1,7 @@
 {
   "Name": "Label (time)",
-  "Alias": "",
   "EditorAlias": "Umbraco.Label",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Label",
   "DatabaseType": "Date",
   "Configuration": {
     "umbracoDataValueType": "TIME"
@@ -9,5 +9,5 @@
   "Udi": "umb://data-type/a97cec699b714c308b12ec398860d7e8",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

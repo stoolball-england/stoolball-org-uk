@@ -21,6 +21,7 @@
           "Key": "9f23c736-6325-4474-88f3-960adab84673",
           "Alias": "text",
           "DataType": "umb://data-type/9d05dd71568f45798916f4f25bbf8322",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Name": "Text"
         }
       ]
@@ -39,5 +40,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

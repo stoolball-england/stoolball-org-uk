@@ -6,9 +6,10 @@
   "Dependencies": [
     {
       "Udi": "umb://template-file/LogoutMember.cshtml",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.TemplateArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

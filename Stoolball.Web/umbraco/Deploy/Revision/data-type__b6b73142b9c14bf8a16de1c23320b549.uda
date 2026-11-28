@@ -1,14 +1,15 @@
 {
   "Name": "Tags",
-  "Alias": "",
   "EditorAlias": "Umbraco.Tags",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Tags",
   "Configuration": {
     "group": "default",
     "storageType": "Json",
-    "Delimiter": "\u0000"
+    "umbMigrationV14": "2026-11-16T21:31:56.3260557\u002B00:00",
+    "delimiter": "\u0000"
   },
   "Udi": "umb://data-type/b6b73142b9c14bf8a16de1c23320b549",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

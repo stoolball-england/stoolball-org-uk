@@ -1,0 +1,83 @@
+{
+  "Name": "Vector Graphics (SVG)",
+  "Alias": "umbracoMediaVectorGraphics",
+  "Icon": "icon-picture",
+  "Thumbnail": "icon-picture",
+  "Permissions": {
+    "AllowedAtRoot": true,
+    "AllowedChildContentTypes": []
+  },
+  "CompositionContentTypes": [],
+  "PropertyGroups": [
+    {
+      "Key": "f199b4d7-9e84-439f-8531-f87d9af37711",
+      "Name": "Vector Graphics",
+      "SortOrder": 1,
+      "Alias": "vectorGraphics",
+      "PropertyTypes": [
+        {
+          "Key": "00000031-0000-0000-0000-000000000000",
+          "Alias": "umbracoFile",
+          "DataType": "umb://data-type/215cb418215344299aef8c0f0041191b",
+          "ValueType": "System.String",
+          "Mandatory": true,
+          "Name": "Vector Graphics"
+        },
+        {
+          "Key": "00000032-0000-0000-0000-000000000000",
+          "Alias": "umbracoExtension",
+          "DataType": "umb://data-type/f0bc4bfbb49940d6ba86058885a5178c",
+          "ValueType": "System.String",
+          "Name": "File extension",
+          "SortOrder": 1
+        },
+        {
+          "Key": "00000033-0000-0000-0000-000000000000",
+          "Alias": "umbracoBytes",
+          "DataType": "umb://data-type/ba5bdbe6ab3e46a882b32c45f10bc47f",
+          "ValueType": "System.Int64",
+          "Name": "File size",
+          "SortOrder": 2
+        },
+        {
+          "Key": "8254ea4d-2360-4d59-a6a4-0419bb689cfe",
+          "Alias": "umbracoWidth",
+          "DataType": "umb://data-type/5eb57825e15e4fc78e37fca65cdafbde",
+          "ValueType": "System.Int32",
+          "Name": "Width",
+          "SortOrder": 3
+        },
+        {
+          "Key": "ff41e51c-447f-4c75-b8b1-36030fbaaa7e",
+          "Alias": "umbracoHeight",
+          "DataType": "umb://data-type/5eb57825e15e4fc78e37fca65cdafbde",
+          "ValueType": "System.Int32",
+          "Name": "Height",
+          "SortOrder": 4
+        }
+      ]
+    }
+  ],
+  "PropertyTypes": [],
+  "Udi": "umb://media-type/c4b1efcfa9d541c49621e9d273b52a9c",
+  "Dependencies": [
+    {
+      "Udi": "umb://data-type/215cb418215344299aef8c0f0041191b",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/5eb57825e15e4fc78e37fca65cdafbde",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/ba5bdbe6ab3e46a882b32c45f10bc47f",
+      "Ordering": true
+    },
+    {
+      "Udi": "umb://data-type/f0bc4bfbb49940d6ba86058885a5178c",
+      "Ordering": true
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.MediaTypeArtifact",
+  "__version": "17.4.0"
+}

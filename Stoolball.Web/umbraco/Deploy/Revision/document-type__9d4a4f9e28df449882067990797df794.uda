@@ -27,14 +27,16 @@
           "Key": "7be523ae-e4b4-478c-b540-ef35ce1f7d47",
           "Alias": "saveButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Label for the form submit button.",
           "Mandatory": true,
-          "Name": "'Save' button"
+          "Name": "\u0027Save\u0027 button"
         },
         {
           "Key": "e8bccbd1-ae65-4bf2-887d-e141b0d9c91d",
           "Alias": "saved",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displays when an update is saved successfully.",
           "Mandatory": true,
           "Name": "Saved",
@@ -68,9 +70,10 @@
     },
     {
       "Udi": "umb://template/2085112cf5d9471389ea030a78464a13",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

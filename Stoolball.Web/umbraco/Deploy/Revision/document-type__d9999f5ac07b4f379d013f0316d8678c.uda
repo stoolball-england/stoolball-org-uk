@@ -22,13 +22,15 @@
           "Key": "8e12b846-881b-444f-830f-ef14ee2483c7",
           "Alias": "umbracoNaviHide",
           "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
-          "Name": "Don't show this in menus",
+          "ValueType": "System.Boolean",
+          "Name": "Don\u0027t show this in menus",
           "SortOrder": 1
         },
         {
           "Key": "b61b217d-a2c4-4334-98b0-b61b31be4a55",
           "Alias": "umbracoUrlName",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Sets the URL for this page. Defaults to the page title.",
           "Name": "URL segment"
         },
@@ -36,6 +38,7 @@
           "Key": "c18311e9-36ac-4490-9bfc-ae90a200fddd",
           "Alias": "description",
           "DataType": "umb://data-type/c6bac0dd4ab945b18e30e4b619ee5da3",
+          "ValueType": "System.String",
           "Description": "A short summary of this page that may appear in search results",
           "Name": "Description",
           "SortOrder": 2
@@ -64,5 +67,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

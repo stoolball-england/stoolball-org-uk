@@ -1,7 +1,7 @@
 {
   "Name": "Content Picker",
-  "Alias": "",
   "EditorAlias": "Umbraco.ContentPicker",
+  "EditorUiAlias": "Umb.PropertyEditorUi.DocumentPicker",
   "DatabaseType": "Nvarchar",
   "Configuration": {
     "showOpenButton": false,
@@ -10,5 +10,5 @@
   "Udi": "umb://data-type/fd1e0da556064862b6795d0cf3a52a59",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

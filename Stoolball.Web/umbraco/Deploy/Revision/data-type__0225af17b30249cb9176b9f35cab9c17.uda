@@ -1,14 +1,13 @@
 {
   "Name": "Approved Color",
-  "Alias": "",
   "EditorAlias": "Umbraco.ColorPicker",
+  "EditorUiAlias": "Umb.PropertyEditorUi.ColorPicker",
   "DatabaseType": "Nvarchar",
   "Configuration": {
-    "useLabel": false,
-    "items": []
+    "useLabel": false
   },
   "Udi": "umb://data-type/0225af17b30249cb9176b9f35cab9c17",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

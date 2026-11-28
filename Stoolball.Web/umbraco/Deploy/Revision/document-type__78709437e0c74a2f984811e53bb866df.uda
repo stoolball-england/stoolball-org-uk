@@ -29,6 +29,7 @@
           "Key": "9122f5c8-af8d-484c-8560-711a67a1de8f",
           "Alias": "blockList",
           "DataType": "umb://data-type/b9a93649aff4442688e7dd2249b53e7d",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
           "Name": "Content"
         }
       ]
@@ -42,14 +43,16 @@
       "Ordering": true
     },
     {
-      "Udi": "umb://document-type/0995cb4def7043a89fc628e65d15f5d1"
+      "Udi": "umb://document-type/0995cb4def7043a89fc628e65d15f5d1",
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://document-type/4669a249dba648a4826ac76d2042af4d",
       "Ordering": true
     },
     {
-      "Udi": "umb://document-type/75ff99b6b2d9416ea8c695c0ff36e3d3"
+      "Udi": "umb://document-type/75ff99b6b2d9416ea8c695c0ff36e3d3",
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://document-type/d9999f5ac07b4f379d013f0316d8678c",
@@ -57,9 +60,10 @@
     },
     {
       "Udi": "umb://template/14a24e1e79ac4d579b3632fc5460446e",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -1,6 +1,5 @@
 {
   "Name": "Page Stylesheet Picker",
-  "Alias": "",
   "EditorAlias": "Umbraco.Plain.String",
   "EditorUiAlias": "Stoolball.StylesheetPicker",
   "Configuration": {
@@ -9,5 +8,5 @@
   "Udi": "umb://data-type/24968824d2ac4a91b12c5eaa44f6f129",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -29,7 +29,8 @@
           "Key": "40a651ae-4b5d-4f45-bd0f-39083aae9bbd",
           "Alias": "umbracoNaviHide",
           "DataType": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
-          "Name": "Don't show this in menus"
+          "ValueType": "System.Boolean",
+          "Name": "Don\u0027t show this in menus"
         }
       ]
     },
@@ -43,6 +44,7 @@
           "Key": "036e1447-e6fd-4791-b750-e38c4fb72572",
           "Alias": "cookiesBlockList",
           "DataType": "umb://data-type/b9a93649aff4442688e7dd2249b53e7d",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
           "Name": "Cookies",
           "SortOrder": 2
         },
@@ -50,12 +52,14 @@
           "Key": "1e7a31b3-6c5a-4c3f-b5c3-b1e8e91d3866",
           "Alias": "blockList",
           "DataType": "umb://data-type/82d9929f1c7b454f9ccee8d473698e88",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
           "Name": "Content"
         },
         {
           "Key": "76f2921d-b66e-4f4d-9948-88fecaa3619c",
           "Alias": "blockListForm",
           "DataType": "umb://data-type/82d9929f1c7b454f9ccee8d473698e88",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
           "Name": "Form",
           "SortOrder": 1
         },
@@ -63,6 +67,7 @@
           "Key": "af4ba67b-9d93-4782-880c-70fa4b03a765",
           "Alias": "productBlockList",
           "DataType": "umb://data-type/212ad3db330d4c8db1a40131338f479c",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
           "Name": "Products",
           "SortOrder": 3
         }
@@ -94,17 +99,20 @@
     },
     {
       "Udi": "umb://template/17703d50f4ae454a9dc50c961eae0205",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://template/d9f8ca54c4ac40e2aeb9505e59299c82",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://template/edb47a3c34b0473b8473a2ebcbf05a00",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

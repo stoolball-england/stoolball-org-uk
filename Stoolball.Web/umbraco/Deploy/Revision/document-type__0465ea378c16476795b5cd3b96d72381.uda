@@ -10,7 +10,7 @@
   "HistoryCleanup": {},
   "Icon": "icon-lock color-blue",
   "Thumbnail": "folder.png",
-  "Description": "Reset a member's password",
+  "Description": "Reset a member\u0027s password",
   "Permissions": {
     "AllowedChildContentTypes": []
   },
@@ -22,7 +22,7 @@
   "PropertyGroups": [
     {
       "Key": "074aebc4-e6a5-4354-aee9-61c79d8abbed",
-      "Name": "'Reset password' email",
+      "Name": "\u0027Reset password\u0027 email",
       "SortOrder": 1,
       "Alias": "resetPasswordEmail",
       "PropertyTypes": [
@@ -30,6 +30,7 @@
           "Key": "1b8bdb29-8b12-4cc9-9a84-5a14cd2e1ff1",
           "Alias": "resetPasswordBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{NAME}}, {{EMAIL}}, {{TOKEN}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -39,7 +40,8 @@
           "Key": "50c913d0-083d-42f6-a974-fe027b473a5c",
           "Alias": "resetPasswordSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "The subject line of the email. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "System.String",
+          "Description": "The subject line of the email. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Email subject"
         }
@@ -47,7 +49,7 @@
     },
     {
       "Key": "2175d96d-1b9f-4d14-be1f-1409c1688bda",
-      "Name": "'Approve member' email (re-sent if member is not approved)",
+      "Name": "\u0027Approve member\u0027 email (re-sent if member is not approved)",
       "SortOrder": 3,
       "Alias": "approveMemberEmailReSentIfMemberIsNotApproved",
       "PropertyTypes": [
@@ -55,6 +57,7 @@
           "Key": "30215f7b-d1a3-4769-91ce-3fd77d75c99e",
           "Alias": "approveMemberBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{NAME}}, {{EMAIL}}, {{TOKEN}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -64,7 +67,8 @@
           "Key": "3aa7ab13-f44f-404f-b5d1-3e75c620dc6f",
           "Alias": "approveMemberSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "The subject line of the email. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "System.String",
+          "Description": "The subject line of the email. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Email subject"
         }
@@ -72,7 +76,7 @@
     },
     {
       "Key": "a6282563-16ff-480a-841d-b82e89a59023",
-      "Name": "'Create member' email (sent if no member matches the email address)",
+      "Name": "\u0027Create member\u0027 email (sent if no member matches the email address)",
       "SortOrder": 2,
       "Alias": "createMemberEmailSentIfNoMemberMatchesTheEmailAddress",
       "PropertyTypes": [
@@ -80,6 +84,7 @@
           "Key": "052b1ce7-8f72-480c-aaa0-a6a49f0dec9a",
           "Alias": "createMemberBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{EMAIL}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -89,6 +94,7 @@
           "Key": "9d2c26dc-3976-48f8-aa6f-7f0eb0113f5b",
           "Alias": "createMemberSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "The subject line of the email.",
           "Mandatory": true,
           "Name": "Email subject"
@@ -104,7 +110,8 @@
           "Key": "16d79713-9e0d-4a43-85db-79f4f283c868",
           "Alias": "loggedIn",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displays instead of the form when a member is logged in. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displays instead of the form when a member is logged in. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Logged in"
         },
@@ -112,6 +119,7 @@
           "Key": "ed0022b3-5d4b-4627-80f7-d6dd790d8d0e",
           "Alias": "passwordResetRequested",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displayed when a password reset was requested and, if an member was found, an email was sent. You can use {{EMAIL}} to tell them where we sent the email to.",
           "Mandatory": true,
           "Name": "Password reset requested",
@@ -121,9 +129,10 @@
           "Key": "f8417e21-54e2-4807-b135-4857b3546b6a",
           "Alias": "resetPasswordButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Label for the form submit button when requesting a password reset.",
           "Mandatory": true,
-          "Name": "'Reset password' button",
+          "Name": "\u0027Reset password\u0027 button",
           "SortOrder": 2
         }
       ]
@@ -138,6 +147,7 @@
           "Key": "7856d58d-d63f-4b4a-ac5e-1364493ce858",
           "Alias": "passwordResetTokenInvalid",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displayed when a password reset is requested and the link in the email has expired.",
           "Mandatory": true,
           "Name": "Password reset token invalid"
@@ -146,6 +156,7 @@
           "Key": "7f7aac66-9a39-48fb-aff5-4ed5f1f8cea4",
           "Alias": "passwordHelp",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Advice on minimum password complexity requirements.",
           "Name": "Password help",
           "SortOrder": 1
@@ -154,16 +165,18 @@
           "Key": "a8e15c9b-78d5-496a-9044-79fb6963e7f1",
           "Alias": "homeButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Label for the button which appears after the password reset is complete.",
           "Mandatory": true,
-          "Name": "'Go back to Home' button",
+          "Name": "\u0027Go back to Home\u0027 button",
           "SortOrder": 5
         },
         {
           "Key": "cf21a651-86d0-4d51-9afe-cab8e1010196",
           "Alias": "passwordResetFailed",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displayed when the member's password is not saved.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displayed when the member\u0027s password is not saved.",
           "Mandatory": true,
           "Name": "Password reset failed",
           "SortOrder": 4
@@ -172,6 +185,7 @@
           "Key": "d17016de-7afb-43ba-8b17-54e51df6c72f",
           "Alias": "passwordResetSuccessful",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displayed after a member successfully resets their password.",
           "Mandatory": true,
           "Name": "Password reset successful",
@@ -181,9 +195,10 @@
           "Key": "d87fc6e9-c734-433e-b4d4-92a110cd941d",
           "Alias": "updatePasswordButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "Label for the form submit button when updating the member's password.",
+          "ValueType": "System.String",
+          "Description": "Label for the form submit button when updating the member\u0027s password.",
           "Mandatory": true,
-          "Name": "'Update password' button",
+          "Name": "\u0027Update password\u0027 button",
           "SortOrder": 2
         }
       ]
@@ -218,17 +233,20 @@
     },
     {
       "Udi": "umb://template/289a8b84d4584034a788a70fc734316d",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://template/4072232af3ee4ffc9d2204bd3f9dcb11",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     },
     {
       "Udi": "umb://template/eef6ed69b8c84ceabfffe07544ca64f6",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

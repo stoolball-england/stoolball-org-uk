@@ -1,16 +1,15 @@
 {
   "Name": "Multiple Media Picker (new)",
-  "Alias": "",
   "EditorAlias": "Umbraco.MediaPicker3",
+  "EditorUiAlias": "Umb.PropertyEditorUi.MediaPicker",
   "Configuration": {
     "multiple": true,
     "validationLimit": {},
     "enableLocalFocalPoint": false,
-    "crops": [],
     "ignoreUserStartNodes": false
   },
   "Udi": "umb://data-type/1b661f4022424b44b9cb3990ee2b13c0",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

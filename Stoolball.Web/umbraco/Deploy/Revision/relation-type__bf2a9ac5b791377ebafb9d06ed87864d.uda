@@ -1,0 +1,9 @@
+{
+  "Name": "Related Member",
+  "Alias": "umbMember",
+  "IsDependency": true,
+  "Udi": "umb://relation-type/bf2a9ac5b791377ebafb9d06ed87864d",
+  "Dependencies": [],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.RelationTypeArtifact",
+  "__version": "17.4.0"
+}

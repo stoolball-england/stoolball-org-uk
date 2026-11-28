@@ -1,13 +1,11 @@
 {
   "Name": "Radiobox",
-  "Alias": "",
   "EditorAlias": "Umbraco.RadioButtonList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.RadioButtonList",
   "DatabaseType": "Nvarchar",
-  "Configuration": {
-    "items": []
-  },
+  "Configuration": {},
   "Udi": "umb://data-type/bb5f57c9ce2b4bb9b6974caca783a805",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

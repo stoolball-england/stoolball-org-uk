@@ -20,6 +20,7 @@
           "Key": "250ab4a7-cd87-4ff6-aa4c-2e0634971391",
           "Alias": "stylesheet",
           "DataType": "umb://data-type/24968824d2ac4a91b12c5eaa44f6f129",
+          "ValueType": "System.String",
           "Name": "Custom stylesheet",
           "SortOrder": 1
         },
@@ -27,6 +28,7 @@
           "Key": "ad6eae9f-1634-4678-ac6e-da4f4e31bdfa",
           "Alias": "headerPhoto",
           "DataType": "umb://data-type/cbab061489c04c018a9a227e4015e191",
+          "ValueType": "Umbraco.Cms.Core.Models.MediaWithCrops",
           "Description": "The photo which appears across the site header. Leave blank to use the one from the parent page.",
           "Name": "Header photo"
         }
@@ -50,5 +52,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

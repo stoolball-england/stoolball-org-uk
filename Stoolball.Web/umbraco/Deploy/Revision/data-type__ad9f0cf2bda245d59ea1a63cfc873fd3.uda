@@ -1,0 +1,23 @@
+{
+  "Name": "Image Media Picker",
+  "EditorAlias": "Umbraco.MediaPicker3",
+  "EditorUiAlias": "Umb.PropertyEditorUi.MediaPicker",
+  "Configuration": {
+    "filter": "cc07b313-0843-4aa8-bbda-871c8da728c8",
+    "multiple": false,
+    "validationLimit": {
+      "min": 0,
+      "max": 1
+    },
+    "umbMigrationV14": "2026-11-16T21:31:56.3324269\u002B00:00"
+  },
+  "Udi": "umb://data-type/ad9f0cf2bda245d59ea1a63cfc873fd3",
+  "Dependencies": [
+    {
+      "Udi": "umb://media-type/cc07b31308434aa8bbda871c8da728c8",
+      "Mode": "Exist"
+    }
+  ],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

@@ -1,13 +1,10 @@
 {
   "Name": "Checkbox list",
-  "Alias": "",
   "EditorAlias": "Umbraco.CheckBoxList",
-  "DatabaseType": "Nvarchar",
-  "Configuration": {
-    "items": []
-  },
+  "EditorUiAlias": "Umb.PropertyEditorUi.CheckBoxList",
+  "Configuration": {},
   "Udi": "umb://data-type/fbaf13a8403641f293a3974f678c312a",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

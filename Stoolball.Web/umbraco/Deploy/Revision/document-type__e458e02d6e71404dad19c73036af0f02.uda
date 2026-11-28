@@ -8,7 +8,7 @@
   "HistoryCleanup": {},
   "Icon": "icon-checkbox color-blue",
   "Thumbnail": "folder.png",
-  "Description": "Complete a request to edit a member's email address",
+  "Description": "Complete a request to edit a member\u0027s email address",
   "Permissions": {
     "AllowedChildContentTypes": []
   },
@@ -27,7 +27,8 @@
           "Key": "45e8edde-dbaa-4810-81eb-9852344dd3db",
           "Alias": "confirmationSuccessful",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displays when the email address is confirmed. You can use {{NAME}} to insert the member's name and {{EMAIL}} to insert the new email address.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displays when the email address is confirmed. You can use {{NAME}} to insert the member\u0027s name and {{EMAIL}} to insert the new email address.",
           "Mandatory": true,
           "Name": "Confirmation successful"
         },
@@ -35,7 +36,8 @@
           "Key": "d0e8033e-6f97-46ff-894f-bbc52e73a561",
           "Alias": "confirmationFailed",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displays when confirmation of a member's email address failed for any reason.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displays when confirmation of a member\u0027s email address failed for any reason.",
           "Mandatory": true,
           "Name": "Confirmation failed",
           "SortOrder": 1
@@ -64,9 +66,10 @@
     },
     {
       "Udi": "umb://template/3d736c7583b641e6abb6a534efcd456d",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

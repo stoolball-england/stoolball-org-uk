@@ -1,21 +1,34 @@
 {
   "Name": "Header photo picker",
-  "Alias": "",
   "EditorAlias": "Umbraco.MediaPicker3",
+  "EditorUiAlias": "Umb.PropertyEditorUi.MediaPicker",
   "Configuration": {
-    "filter": "headerPhoto,Image",
+    "filter": "ee8e6da7-432d-45a7-a9b7-788b2a042042,cc07b313-0843-4aa8-bbda-871c8da728c8",
     "multiple": false,
     "validationLimit": {
       "min": 0,
       "max": 1
     },
-    "startNodeId": "umb://media/2026709983554234a4e04c08d2908441",
+    "startNodeId": "20267099-8355-4234-a4e0-4c08d2908441",
     "enableLocalFocalPoint": false,
-    "crops": [],
-    "ignoreUserStartNodes": true
+    "ignoreUserStartNodes": true,
+    "umbMigrationV14": "2026-11-16T21:31:56.3392998\u002B00:00"
   },
   "Udi": "umb://data-type/cbab061489c04c018a9a227e4015e191",
-  "Dependencies": [],
+  "Dependencies": [
+    {
+      "Udi": "umb://media-type/cc07b31308434aa8bbda871c8da728c8",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://media-type/ee8e6da7432d45a7a9b7788b2a042042",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://media/2026709983554234a4e04c08d2908441",
+      "Mode": "Exist"
+    }
+  ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

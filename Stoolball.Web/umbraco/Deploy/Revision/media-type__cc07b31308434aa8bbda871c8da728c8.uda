@@ -19,38 +19,40 @@
           "Key": "00000006-0000-0000-0000-000000000000",
           "Alias": "umbracoFile",
           "DataType": "umb://data-type/1df9f033e6d4451fb8d2e0cbc50a836f",
+          "ValueType": "Umbraco.Cms.Core.PropertyEditors.ValueConverters.ImageCropperValue",
           "Mandatory": true,
           "Name": "Upload image"
         },
         {
           "Key": "00000007-0000-0000-0000-000000000000",
           "Alias": "umbracoWidth",
-          "DataType": "umb://data-type/8e7f995cbd8146279932c40e568ec788",
-          "Description": "in pixels",
+          "DataType": "umb://data-type/5eb57825e15e4fc78e37fca65cdafbde",
+          "ValueType": "System.Int32",
           "Name": "Width",
           "SortOrder": 1
         },
         {
           "Key": "00000008-0000-0000-0000-000000000000",
           "Alias": "umbracoHeight",
-          "DataType": "umb://data-type/8e7f995cbd8146279932c40e568ec788",
-          "Description": "in pixels",
+          "DataType": "umb://data-type/5eb57825e15e4fc78e37fca65cdafbde",
+          "ValueType": "System.Int32",
           "Name": "Height",
           "SortOrder": 2
         },
         {
           "Key": "00000009-0000-0000-0000-000000000000",
           "Alias": "umbracoBytes",
-          "DataType": "umb://data-type/930861bfe2624eada704f99453565708",
-          "Description": "in bytes",
-          "Name": "Size",
+          "DataType": "umb://data-type/ba5bdbe6ab3e46a882b32c45f10bc47f",
+          "ValueType": "System.Int64",
+          "Name": "File size",
           "SortOrder": 3
         },
         {
           "Key": "0000000a-0000-0000-0000-000000000000",
           "Alias": "umbracoExtension",
           "DataType": "umb://data-type/f0bc4bfbb49940d6ba86058885a5178c",
-          "Name": "Type",
+          "ValueType": "System.String",
+          "Name": "File extension",
           "SortOrder": 4
         }
       ]
@@ -64,11 +66,11 @@
       "Ordering": true
     },
     {
-      "Udi": "umb://data-type/8e7f995cbd8146279932c40e568ec788",
+      "Udi": "umb://data-type/5eb57825e15e4fc78e37fca65cdafbde",
       "Ordering": true
     },
     {
-      "Udi": "umb://data-type/930861bfe2624eada704f99453565708",
+      "Udi": "umb://data-type/ba5bdbe6ab3e46a882b32c45f10bc47f",
       "Ordering": true
     },
     {
@@ -77,5 +79,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.MediaTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

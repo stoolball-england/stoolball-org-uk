@@ -1,7 +1,7 @@
 {
   "Name": "List View - Members",
-  "Alias": "",
   "EditorAlias": "Umbraco.ListView",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Collection",
   "DatabaseType": "Nvarchar",
   "Configuration": {
     "pageSize": 10,
@@ -9,50 +9,55 @@
     "includeProperties": [
       {
         "alias": "username",
-        "isSystem": 1
+        "header": "User name",
+        "nameTemplate": null,
+        "isSystem": true
       },
       {
         "alias": "createDate",
-        "isSystem": 1
+        "header": "Created at",
+        "nameTemplate": null,
+        "isSystem": true
       },
       {
         "alias": "updateDate",
         "header": "Last edited",
-        "isSystem": 1
+        "nameTemplate": null,
+        "isSystem": true
       },
       {
         "alias": "umbracoMemberApproved",
         "header": "Approved",
         "nameTemplate": "",
-        "isSystem": 0
+        "isSystem": false
       },
       {
         "alias": "umbracoMemberLockedOut",
         "header": "Locked out",
         "nameTemplate": "",
-        "isSystem": 0
+        "isSystem": false
       },
       {
         "alias": "blockLogin",
         "header": "Blocked",
         "nameTemplate": "",
-        "isSystem": 0
+        "isSystem": false
       }
     ],
     "orderBy": "username",
     "layouts": [
       {
         "name": "List",
-        "path": "views/propertyeditors/listview/layouts/list/list.html",
+        "collectionView": "Umb.CollectionView.Document.Table",
         "icon": "icon-list",
-        "isSystem": 1,
+        "isSystem": true,
         "selected": true
       },
       {
         "name": "grid",
-        "path": "views/propertyeditors/listview/layouts/grid/grid.html",
+        "collectionView": "Umb.CollectionView.Document.Grid",
         "icon": "icon-thumbnails-small",
-        "isSystem": 1,
+        "isSystem": true,
         "selected": true
       }
     ],
@@ -65,10 +70,11 @@
     },
     "icon": "icon-list",
     "showContentFirst": false,
-    "useInfiniteEditor": false
+    "useInfiniteEditor": false,
+    "umbMigrationV14": "2026-11-16T21:31:56.3131617\u002B00:00"
   },
   "Udi": "umb://data-type/aa2c52a0ce874e65a47c7df09358585d",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

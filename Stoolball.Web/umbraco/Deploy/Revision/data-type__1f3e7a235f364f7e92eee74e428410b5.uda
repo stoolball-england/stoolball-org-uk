@@ -1,13 +1,13 @@
 {
   "Name": "Form Picker",
-  "Alias": "",
   "EditorAlias": "UmbracoForms.FormPicker",
+  "EditorUiAlias": "Forms.PropertyEditorUi.FormPicker.Single",
   "DatabaseType": "Nvarchar",
   "Configuration": {
-    "allowedForms": []
+    "allowedForms": null
   },
   "Udi": "umb://data-type/1f3e7a235f364f7e92eee74e428410b5",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

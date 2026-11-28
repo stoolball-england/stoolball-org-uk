@@ -27,7 +27,8 @@
           "Key": "11e4be85-24ce-4b58-afff-3b84bc6cfb8a",
           "Alias": "loggedIn",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displays when a member is still logged in. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displays when a member is still logged in. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Logged in"
         },
@@ -35,6 +36,7 @@
           "Key": "1916f534-5af8-4680-8d86-dc73556283a3",
           "Alias": "loggedOut",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displays when a member is logged out.",
           "Mandatory": true,
           "Name": "Logged out",
@@ -44,18 +46,20 @@
           "Key": "94e53313-90aa-4754-8cc2-5487ef8a0e97",
           "Alias": "homeButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "Label for the button which appears after the 'Logged out' message.",
+          "ValueType": "System.String",
+          "Description": "Label for the button which appears after the \u0027Logged out\u0027 message.",
           "Mandatory": true,
-          "Name": "'Go back to Home' button",
+          "Name": "\u0027Go back to Home\u0027 button",
           "SortOrder": 3
         },
         {
           "Key": "db6f85d4-7f03-42d3-8b37-d552b772060b",
           "Alias": "logoutButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Label for the form submit button.",
           "Mandatory": true,
-          "Name": "'Logout' button",
+          "Name": "\u0027Logout\u0027 button",
           "SortOrder": 2
         }
       ]
@@ -86,9 +90,10 @@
     },
     {
       "Udi": "umb://template/a91a6a71f4b24298932d850354b762fb",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

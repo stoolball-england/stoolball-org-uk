@@ -21,15 +21,17 @@
           "Key": "b6476d60-7e5d-4abe-bbaf-186e1c2c2f7c",
           "Alias": "videoURL",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Mandatory": true,
           "Name": "Video URL",
           "SortOrder": 1,
-          "Validation": "https?://[a-zA-Z0-9-.]+.[a-zA-Z]{2,}"
+          "Validation": "https?://[a-zA-Z0-9-.]\u002B.[a-zA-Z]{2,}"
         },
         {
           "Key": "fa7cc6f9-23d4-46a0-ba2c-484c1ace7000",
           "Alias": "videoTitle",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Mandatory": true,
           "Name": "Video title"
         }
@@ -49,5 +51,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

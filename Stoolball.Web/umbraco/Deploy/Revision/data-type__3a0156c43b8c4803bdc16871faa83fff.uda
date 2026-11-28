@@ -1,7 +1,7 @@
 {
   "Name": "List View - Media",
-  "Alias": "",
   "EditorAlias": "Umbraco.ListView",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Collection",
   "DatabaseType": "Nvarchar",
   "Configuration": {
     "pageSize": 100,
@@ -10,28 +10,30 @@
       {
         "alias": "updateDate",
         "header": "Last edited",
-        "isSystem": 1
+        "nameTemplate": null,
+        "isSystem": true
       },
       {
-        "alias": "owner",
+        "alias": "creator",
         "header": "Updated by",
-        "isSystem": 1
+        "nameTemplate": null,
+        "isSystem": true
       }
     ],
     "orderBy": "updateDate",
     "layouts": [
       {
         "name": "Grid",
-        "path": "views/propertyeditors/listview/layouts/grid/grid.html",
+        "collectionView": "Umb.CollectionView.Media.Grid",
         "icon": "icon-thumbnails-small",
-        "isSystem": 1,
+        "isSystem": true,
         "selected": true
       },
       {
         "name": "List",
-        "path": "views/propertyeditors/listview/layouts/list/list.html",
+        "collectionView": "Umb.CollectionView.Media.Table",
         "icon": "icon-list",
-        "isSystem": 1,
+        "isSystem": true,
         "selected": true
       }
     ],
@@ -43,10 +45,12 @@
       "allowBulkDelete": true
     },
     "showContentFirst": false,
-    "useInfiniteEditor": false
+    "useInfiniteEditor": false,
+    "icon": "icon-badge color-black",
+    "umbMigrationV14": "2026-11-16T21:31:56.3155753\u002B00:00"
   },
   "Udi": "umb://data-type/3a0156c43b8c4803bdc16871faa83fff",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

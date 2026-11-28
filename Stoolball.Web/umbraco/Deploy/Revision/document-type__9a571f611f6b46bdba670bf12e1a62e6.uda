@@ -21,6 +21,7 @@
           "Key": "1a5920c4-f382-4d3f-bb90-bf4729af92b1",
           "Alias": "form",
           "DataType": "umb://data-type/1f3e7a235f364f7e92eee74e428410b5",
+          "ValueType": "System.Nullable\u003CSystem.Guid\u003E",
           "Mandatory": true,
           "Name": "Form"
         }
@@ -40,5 +41,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

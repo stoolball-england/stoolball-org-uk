@@ -1,28 +1,28 @@
 {
   "Name": "Richtext editor - Product preview",
-  "Alias": "",
-  "EditorAlias": "Umbraco.TinyMCE",
+  "EditorAlias": "Umbraco.RichText",
+  "EditorUiAlias": "Umb.PropertyEditorUi.TinyMCE",
   "Configuration": {
-    "editor": {
-      "toolbar": [
-        "removeformat",
-        "bold",
-        "italic",
-        "link",
-        "unlink"
-      ],
-      "stylesheets": [
-        "/css/tinymce.css"
-      ],
-      "maxImageSize": 500,
-      "mode": "classic",
-      "dimensions": {
-        "height": 200
-      }
-    },
+    "umbMigrationV14": "2026-11-16T21:31:56.3373796\u002B00:00",
     "useLiveEditing": false,
     "hideLabel": true,
-    "ignoreUserStartNodes": false
+    "ignoreUserStartNodes": false,
+    "toolbar": [
+      "removeformat",
+      "bold",
+      "italic",
+      "link",
+      "unlink"
+    ],
+    "stylesheets": [
+      "/css/tinymce.css"
+    ],
+    "mode": "Classic",
+    "maxImageSize": 500,
+    "dimensions": {
+      "width": null,
+      "height": 200
+    }
   },
   "Udi": "umb://data-type/50bf04438f8b4f0286ee07145cbf2c62",
   "Dependencies": [
@@ -32,5 +32,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -12,24 +12,33 @@
       "umb://media-type/f38bd2d765d048e695dc87ce06ec2d3d"
     ]
   },
+  "ListView": "3a0156c4-3b8c-4803-bdc1-6871faa83fff",
   "CompositionContentTypes": [],
   "PropertyGroups": [],
   "PropertyTypes": [],
   "Udi": "umb://media-type/f38bd2d765d048e695dc87ce06ec2d3d",
   "Dependencies": [
     {
-      "Udi": "umb://media-type/4c52d8ab54e640cd999c7a5f24903e4d"
+      "Udi": "umb://data-type/3a0156c43b8c4803bdc16871faa83fff",
+      "Mode": "Exist"
     },
     {
-      "Udi": "umb://media-type/cc07b31308434aa8bbda871c8da728c8"
+      "Udi": "umb://media-type/4c52d8ab54e640cd999c7a5f24903e4d",
+      "Mode": "Exist"
     },
     {
-      "Udi": "umb://media-type/ee8e6da7432d45a7a9b7788b2a042042"
+      "Udi": "umb://media-type/cc07b31308434aa8bbda871c8da728c8",
+      "Mode": "Exist"
     },
     {
-      "Udi": "umb://media-type/f38bd2d765d048e695dc87ce06ec2d3d"
+      "Udi": "umb://media-type/ee8e6da7432d45a7a9b7788b2a042042",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://media-type/f38bd2d765d048e695dc87ce06ec2d3d",
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.MediaTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -1,0 +1,16 @@
+{
+  "Name": "Upload Vector Graphics",
+  "EditorAlias": "Umbraco.UploadField",
+  "EditorUiAlias": "Umb.PropertyEditorUi.UploadField",
+  "DatabaseType": "Nvarchar",
+  "Configuration": {
+    "fileExtensions": [
+      "svg"
+    ],
+    "umbMigrationV14": "2026-11-16T21:31:56.3044256\u002B00:00"
+  },
+  "Udi": "umb://data-type/215cb418215344299aef8c0f0041191b",
+  "Dependencies": [],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

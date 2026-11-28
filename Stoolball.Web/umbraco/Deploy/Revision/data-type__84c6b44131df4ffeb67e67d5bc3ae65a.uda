@@ -1,13 +1,11 @@
 {
   "Name": "Upload",
-  "Alias": "",
   "EditorAlias": "Umbraco.UploadField",
+  "EditorUiAlias": "Umb.PropertyEditorUi.UploadField",
   "DatabaseType": "Nvarchar",
-  "Configuration": {
-    "fileExtensions": []
-  },
+  "Configuration": {},
   "Udi": "umb://data-type/84c6b44131df4ffeb67e67d5bc3ae65a",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -21,6 +21,7 @@
           "Key": "378db78a-3ad2-4536-ac40-53c95734d0bd",
           "Alias": "caption",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Mandatory": true,
           "Name": "Caption",
           "SortOrder": 1
@@ -29,7 +30,8 @@
           "Key": "e06a6fc3-9f98-4fe2-b847-3156a6db9b7e",
           "Alias": "gettyImageURL",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "Starts with '//embed.gettyimages.com'. You can find this in the legacy embed option for an image",
+          "ValueType": "System.String",
+          "Description": "Starts with \u0027//embed.gettyimages.com\u0027. You can find this in the legacy embed option for an image",
           "Mandatory": true,
           "Name": "Getty image URL",
           "Validation": "//embed.gettyimages.com/embed/.*"
@@ -50,5 +52,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

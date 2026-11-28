@@ -26,12 +26,14 @@
           "Key": "0180dd55-6948-4a4d-bb93-ab1f685d52fa",
           "Alias": "introduction",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Name": "Introduction"
         },
         {
           "Key": "223f2815-2628-46fa-89e7-9bed430ade07",
           "Alias": "products",
           "DataType": "umb://data-type/212ad3db330d4c8db1a40131338f479c",
+          "ValueType": "Umbraco.Cms.Core.Models.Blocks.BlockListModel",
           "Name": "Products",
           "SortOrder": 1
         },
@@ -39,6 +41,7 @@
           "Key": "2588fcea-6b44-4577-a8ed-26964677a10b",
           "Alias": "enquiryForm",
           "DataType": "umb://data-type/1f3e7a235f364f7e92eee74e428410b5",
+          "ValueType": "System.Nullable\u003CSystem.Guid\u003E",
           "Name": "Enquiry form",
           "SortOrder": 3
         },
@@ -46,6 +49,7 @@
           "Key": "63f0607c-c89e-4d81-80b2-30a95a9969a6",
           "Alias": "furtherDetails",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Name": "Further details",
           "SortOrder": 2
         }
@@ -77,9 +81,10 @@
     },
     {
       "Udi": "umb://template/520b9d197f634809b7e6cf313decde0a",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

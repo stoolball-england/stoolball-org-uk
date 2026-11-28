@@ -1,7 +1,7 @@
 {
   "Name": "Date Picker with time",
-  "Alias": "",
   "EditorAlias": "Umbraco.DateTime",
+  "EditorUiAlias": "Umb.PropertyEditorUi.DatePicker",
   "DatabaseType": "Date",
   "Configuration": {
     "format": "YYYY-MM-DD HH:mm:ss",
@@ -10,5 +10,5 @@
   "Udi": "umb://data-type/e4d66c0fb935420081f0025f7256b89a",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

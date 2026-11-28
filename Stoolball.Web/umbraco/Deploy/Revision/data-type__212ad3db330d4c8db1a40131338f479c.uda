@@ -1,7 +1,7 @@
 {
   "Name": "Products Block List",
-  "Alias": "",
   "EditorAlias": "Umbraco.BlockList",
+  "EditorUiAlias": "Umb.PropertyEditorUi.BlockList",
   "Configuration": {
     "blocks": [
       {
@@ -23,5 +23,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

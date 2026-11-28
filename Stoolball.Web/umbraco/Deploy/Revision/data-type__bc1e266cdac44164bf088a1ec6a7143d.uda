@@ -1,0 +1,18 @@
+{
+  "Name": "Upload Article",
+  "EditorAlias": "Umbraco.UploadField",
+  "EditorUiAlias": "Umb.PropertyEditorUi.UploadField",
+  "DatabaseType": "Nvarchar",
+  "Configuration": {
+    "fileExtensions": [
+      "pdf",
+      "docx",
+      "doc"
+    ],
+    "umbMigrationV14": "2026-11-16T21:31:56.3071226\u002B00:00"
+  },
+  "Udi": "umb://data-type/bc1e266cdac44164bf088a1ec6a7143d",
+  "Dependencies": [],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

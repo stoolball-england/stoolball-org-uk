@@ -21,6 +21,7 @@
           "Key": "b2dfae9f-fc4a-4911-a380-1cdebf6c2d50",
           "Alias": "label",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Mandatory": true,
           "Name": "Label",
           "SortOrder": 1
@@ -29,6 +30,7 @@
           "Key": "c053d40c-d2cf-450d-9490-ee4c1f41016f",
           "Alias": "consentLevel",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Mandatory": true,
           "Name": "Id"
         }
@@ -48,5 +50,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

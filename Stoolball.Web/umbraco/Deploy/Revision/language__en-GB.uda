@@ -7,5 +7,5 @@
   "Udi": "umb://language/en-GB",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.LanguageArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

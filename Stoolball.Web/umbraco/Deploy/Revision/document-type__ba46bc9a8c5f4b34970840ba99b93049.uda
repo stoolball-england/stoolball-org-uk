@@ -20,7 +20,7 @@
   "PropertyGroups": [
     {
       "Key": "4d77903a-9385-4b11-b950-c0c0fcc36ce0",
-      "Name": "'Email address belongs to another member' email",
+      "Name": "\u0027Email address belongs to another member\u0027 email",
       "SortOrder": 1,
       "Alias": "emailAddressBelongsToAnotherMemberEmail",
       "PropertyTypes": [
@@ -28,6 +28,7 @@
           "Key": "9a1948fd-e556-4749-a884-54ed405670a8",
           "Alias": "emailTakenBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{NAME}}, {{EMAIL}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -37,7 +38,8 @@
           "Key": "f14e2de4-0520-42e3-8211-7d367c8b7e2f",
           "Alias": "emailTakenSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "The subject line of the email. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "System.String",
+          "Description": "The subject line of the email. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Email subject"
         }
@@ -45,7 +47,7 @@
     },
     {
       "Key": "adb1ed8e-0453-4b99-8155-0a2157395d39",
-      "Name": "'Confirm your email address' email",
+      "Name": "\u0027Confirm your email address\u0027 email",
       "SortOrder": 2,
       "Alias": "confirmYourEmailAddressEmail",
       "PropertyTypes": [
@@ -53,7 +55,8 @@
           "Key": "21d0b123-ba45-44aa-9a55-a35e4f49de70",
           "Alias": "confirmEmailSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "The subject line of the email. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "System.String",
+          "Description": "The subject line of the email. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Email subject"
         },
@@ -61,6 +64,7 @@
           "Key": "789e1469-6279-4db1-b465-218e1e1d46ef",
           "Alias": "confirmEmailBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{NAME}}, {{EMAIL}}, {{TOKEN}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -77,15 +81,17 @@
           "Key": "15c74224-0369-411b-afe1-66eb9bc8e6db",
           "Alias": "saveButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Label for the form submit button.",
           "Mandatory": true,
-          "Name": "'Save' button",
+          "Name": "\u0027Save\u0027 button",
           "SortOrder": 1
         },
         {
           "Key": "5ac9606d-82d6-40f8-921c-cc096a079290",
           "Alias": "passwordHelp",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Explain why the member has to enter their password.",
           "Mandatory": true,
           "Name": "Password help"
@@ -94,6 +100,7 @@
           "Key": "bccf804e-5e8b-4de3-aff4-2734eb5cc4e3",
           "Alias": "requested",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displays when a new email address has been requested successfully.",
           "Mandatory": true,
           "Name": "Requested",
@@ -131,9 +138,10 @@
     },
     {
       "Udi": "umb://template/64af9b943b504652a1c64ba37f92a5d6",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

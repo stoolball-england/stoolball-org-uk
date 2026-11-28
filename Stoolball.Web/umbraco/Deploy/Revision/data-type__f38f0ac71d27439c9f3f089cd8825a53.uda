@@ -1,14 +1,13 @@
 {
   "Name": "Dropdown multiple",
-  "Alias": "",
   "EditorAlias": "Umbraco.DropDown.Flexible",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Dropdown",
   "DatabaseType": "Nvarchar",
   "Configuration": {
-    "multiple": true,
-    "items": []
+    "multiple": true
   },
   "Udi": "umb://data-type/f38f0ac71d27439c9f3f089cd8825a53",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

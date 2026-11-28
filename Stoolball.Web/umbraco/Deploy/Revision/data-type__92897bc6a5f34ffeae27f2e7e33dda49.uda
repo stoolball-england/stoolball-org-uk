@@ -1,7 +1,7 @@
 {
   "Name": "True/false",
-  "Alias": "",
   "EditorAlias": "Umbraco.TrueFalse",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Toggle",
   "DatabaseType": "Integer",
   "Configuration": {
     "default": false,
@@ -10,5 +10,5 @@
   "Udi": "umb://data-type/92897bc6a5f34ffeae27f2e7e33dda49",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

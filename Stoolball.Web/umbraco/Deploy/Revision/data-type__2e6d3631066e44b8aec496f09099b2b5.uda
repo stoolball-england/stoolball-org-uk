@@ -1,11 +1,11 @@
 {
   "Name": "Numeric",
-  "Alias": "",
   "EditorAlias": "Umbraco.Integer",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Integer",
   "DatabaseType": "Integer",
   "Configuration": {},
   "Udi": "umb://data-type/2e6d3631066e44b8aec496f09099b2b5",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

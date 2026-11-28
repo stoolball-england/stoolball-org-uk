@@ -1,7 +1,7 @@
 {
   "Name": "Label (integer)",
-  "Alias": "",
   "EditorAlias": "Umbraco.Label",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Label",
   "DatabaseType": "Integer",
   "Configuration": {
     "umbracoDataValueType": "INT"
@@ -9,5 +9,5 @@
   "Udi": "umb://data-type/8e7f995cbd8146279932c40e568ec788",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

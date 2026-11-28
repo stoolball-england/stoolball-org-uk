@@ -1,21 +1,30 @@
 {
   "Name": "Product Picker",
-  "Alias": "",
   "EditorAlias": "Umbraco.MediaPicker3",
+  "EditorUiAlias": "Umb.PropertyEditorUi.MediaPicker",
   "Configuration": {
-    "filter": "Image",
+    "filter": "cc07b313-0843-4aa8-bbda-871c8da728c8",
     "multiple": false,
     "validationLimit": {
       "min": 0,
       "max": 1
     },
-    "startNodeId": "umb://media/f0cf6bcedfc74926abc93c33119036fc",
+    "startNodeId": "f0cf6bce-dfc7-4926-abc9-3c33119036fc",
     "enableLocalFocalPoint": false,
-    "crops": [],
-    "ignoreUserStartNodes": false
+    "ignoreUserStartNodes": false,
+    "umbMigrationV14": "2026-11-16T21:31:56.3355088\u002B00:00"
   },
   "Udi": "umb://data-type/1e1163cf08f74b679c044b680d3f60e0",
-  "Dependencies": [],
+  "Dependencies": [
+    {
+      "Udi": "umb://media-type/cc07b31308434aa8bbda871c8da728c8",
+      "Mode": "Exist"
+    },
+    {
+      "Udi": "umb://media/f0cf6bcedfc74926abc93c33119036fc",
+      "Mode": "Exist"
+    }
+  ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

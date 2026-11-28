@@ -1,7 +1,7 @@
 {
   "Name": "Label (bigint)",
-  "Alias": "",
   "EditorAlias": "Umbraco.Label",
+  "EditorUiAlias": "Umb.PropertyEditorUi.Label",
   "DatabaseType": "Nvarchar",
   "Configuration": {
     "umbracoDataValueType": "BIGINT"
@@ -9,5 +9,5 @@
   "Udi": "umb://data-type/930861bfe2624eada704f99453565708",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -1,37 +1,37 @@
 {
   "Name": "Richtext editor - Content Block List",
-  "Alias": "",
-  "EditorAlias": "Umbraco.TinyMCE",
+  "EditorAlias": "Umbraco.RichText",
+  "EditorUiAlias": "Umb.PropertyEditorUi.TinyMCE",
   "Configuration": {
-    "editor": {
-      "toolbar": [
-        "removeformat",
-        "styleselect",
-        "bold",
-        "italic",
-        "bullist",
-        "numlist",
-        "outdent",
-        "indent",
-        "link",
-        "unlink",
-        "anchor",
-        "umbmediapicker",
-        "table",
-        "fullscreen"
-      ],
-      "stylesheets": [
-        "/css/tinymce.css"
-      ],
-      "maxImageSize": 600,
-      "mode": "classic",
-      "dimensions": {
-        "height": 600
-      }
-    },
+    "umbMigrationV14": "2026-11-16T21:31:56.3386656\u002B00:00",
     "useLiveEditing": false,
     "hideLabel": true,
-    "ignoreUserStartNodes": false
+    "ignoreUserStartNodes": false,
+    "toolbar": [
+      "removeformat",
+      "styleselect",
+      "bold",
+      "italic",
+      "bullist",
+      "numlist",
+      "outdent",
+      "indent",
+      "link",
+      "unlink",
+      "anchor",
+      "umbmediapicker",
+      "table",
+      "fullscreen"
+    ],
+    "stylesheets": [
+      "/css/tinymce.css"
+    ],
+    "mode": "Classic",
+    "maxImageSize": 600,
+    "dimensions": {
+      "width": null,
+      "height": 600
+    }
   },
   "Udi": "umb://data-type/9d05dd71568f45798916f4f25bbf8322",
   "Dependencies": [
@@ -41,5 +41,5 @@
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

@@ -1,0 +1,18 @@
+{
+  "Name": "Upload Video",
+  "EditorAlias": "Umbraco.UploadField",
+  "EditorUiAlias": "Umb.PropertyEditorUi.UploadField",
+  "DatabaseType": "Nvarchar",
+  "Configuration": {
+    "fileExtensions": [
+      "mp4",
+      "webm",
+      "ogv"
+    ],
+    "umbMigrationV14": "2026-11-16T21:31:56.3084287\u002B00:00"
+  },
+  "Udi": "umb://data-type/70575fe798124396bbe1c81a76db71b5",
+  "Dependencies": [],
+  "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
+  "__version": "17.4.0"
+}

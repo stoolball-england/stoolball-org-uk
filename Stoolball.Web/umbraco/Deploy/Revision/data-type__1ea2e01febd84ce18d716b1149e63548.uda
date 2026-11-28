@@ -1,11 +1,11 @@
 {
   "Name": "Member Picker",
-  "Alias": "",
   "EditorAlias": "Umbraco.MemberPicker",
+  "EditorUiAlias": "Umb.PropertyEditorUi.MemberPicker",
   "DatabaseType": "Nvarchar",
   "Configuration": {},
   "Udi": "umb://data-type/1ea2e01febd84ce18d716b1149e63548",
   "Dependencies": [],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.DataTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }

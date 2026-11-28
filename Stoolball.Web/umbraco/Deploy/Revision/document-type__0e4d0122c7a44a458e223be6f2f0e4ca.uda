@@ -20,7 +20,7 @@
   "PropertyGroups": [
     {
       "Key": "34ad7e5c-194a-4b9a-b492-8f4c43cd6ef7",
-      "Name": "'Approve member' email (re-sent if a member attempts to login but is not approved)",
+      "Name": "\u0027Approve member\u0027 email (re-sent if a member attempts to login but is not approved)",
       "SortOrder": 1,
       "Alias": "approveMemberEmailReSentIfAMemberAttemptsToLoginButIsNotApproved",
       "PropertyTypes": [
@@ -28,7 +28,8 @@
           "Key": "013dd7c3-b0da-44df-a705-2c7ef6add1d1",
           "Alias": "approveMemberSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "The subject line of the email. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "System.String",
+          "Description": "The subject line of the email. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Email subject"
         },
@@ -36,6 +37,7 @@
           "Key": "07181917-bcf9-4ff3-bfa5-46bbbb344fb2",
           "Alias": "approveMemberBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{NAME}}, {{EMAIL}}, {{TOKEN}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -52,7 +54,8 @@
           "Key": "1cee3b15-db72-4ea1-ac57-946eba2c30ef",
           "Alias": "loggedIn",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displays instead of the form when a member is logged in. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displays instead of the form when a member is logged in. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Logged in"
         },
@@ -60,7 +63,8 @@
           "Key": "42a5814f-7fc5-4c9c-9228-eb0697292777",
           "Alias": "permissionRequired",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
-          "Description": "Displays above the form when a member is logged in but a page requires more permissions. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
+          "Description": "Displays above the form when a member is logged in but a page requires more permissions. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Permission required",
           "SortOrder": 2
@@ -69,6 +73,7 @@
           "Key": "7dbc9537-6ae4-437a-a34d-2528147bbc90",
           "Alias": "resetPassword",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displays below the Login button and prompts the member to reset their password if they are unable to login.",
           "Mandatory": true,
           "Name": "Reset password",
@@ -78,6 +83,7 @@
           "Key": "d67d27b8-89cd-4cd8-9531-3b59875d4954",
           "Alias": "loginRequired",
           "DataType": "umb://data-type/ca90c9500aff4e72b976a30b1ac57dad",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "Displays above the form when a page requires the member to be logged in.",
           "Mandatory": true,
           "Name": "Login required",
@@ -87,16 +93,17 @@
           "Key": "f5ca4e12-ff76-42fb-bd86-9da09be78550",
           "Alias": "loginButton",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
+          "ValueType": "System.String",
           "Description": "Label for the form submit button.",
           "Mandatory": true,
-          "Name": "'Login' button",
+          "Name": "\u0027Login\u0027 button",
           "SortOrder": 3
         }
       ]
     },
     {
       "Key": "dc18782f-88b7-4840-bc90-be0bc59c5e03",
-      "Name": "'Reset password' email (sent if a member attempts to login but is locked out)",
+      "Name": "\u0027Reset password\u0027 email (sent if a member attempts to login but is locked out)",
       "SortOrder": 2,
       "Alias": "resetPasswordEmailSentIfAMemberAttemptsToLoginButIsLockedOut",
       "PropertyTypes": [
@@ -104,6 +111,7 @@
           "Key": "8ffefb86-525f-4e04-a320-ba44b4a42f9d",
           "Alias": "resetPasswordBody",
           "DataType": "umb://data-type/dcd611c7e61140e79072c7eea977a13e",
+          "ValueType": "Umbraco.Cms.Core.Strings.IHtmlEncodedString",
           "Description": "The body of the email. You can use {{NAME}}, {{EMAIL}}, {{TOKEN}} and {{DOMAIN}} to insert values.",
           "Mandatory": true,
           "Name": "Email body",
@@ -113,7 +121,8 @@
           "Key": "fe6aba03-e36a-4fe6-93d1-83d69bbcde85",
           "Alias": "resetPasswordSubject",
           "DataType": "umb://data-type/0cc0eba1996042c9bf9b60e150b429ae",
-          "Description": "The subject line of the email. You can use {{NAME}} to insert the member's name.",
+          "ValueType": "System.String",
+          "Description": "The subject line of the email. You can use {{NAME}} to insert the member\u0027s name.",
           "Mandatory": true,
           "Name": "Email subject"
         }
@@ -149,9 +158,10 @@
     },
     {
       "Udi": "umb://template/efab32b5766643a4b4fd55e0d2b00e27",
-      "Ordering": true
+      "Ordering": true,
+      "Mode": "Exist"
     }
   ],
   "__type": "Umbraco.Deploy.Infrastructure,Umbraco.Deploy.Infrastructure.Artifacts.ContentType.DocumentTypeArtifact",
-  "__version": "13.2.2"
+  "__version": "17.4.0"
 }
