@@ -87,6 +87,29 @@ test.describe("Style guide - forms section", { tag: "@Production" }, () => {
     }
   });
 
+  test("Shows and hides fields according to Umbraco Forms conditions", async ({
+    page,
+  }) => {
+    // The password field in "Example of all answer types" is shown unless the single choice is "Hide password field",
+    // so it's visible when nothing is selected
+    const form = page.locator(".umbraco-forms-form").filter({
+      has: page.getByRole("radio", { name: "Hide password field" }),
+    });
+    const password = form.locator("input[type=password]");
+    await expect(password).toBeVisible();
+
+    // Click the labels because Bootstrap custom radio buttons are visually covered by them
+    await form.getByText("Hide password field", { exact: true }).click();
+    await expect(password).toBeHidden();
+
+    // "Option 1" is also a checkbox list and dropdown option in the same form, so find the radio button's label
+    await form
+      .locator(".custom-radio")
+      .getByText("Option 1", { exact: true })
+      .click();
+    await expect(password).toBeVisible();
+  });
+
   test("Passes AXE", async ({ page }) => {
     await expectNoAccessibilityViolations(
       page,

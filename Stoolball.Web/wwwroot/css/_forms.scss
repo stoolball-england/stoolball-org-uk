@@ -343,6 +343,11 @@ button + button {
     margin: $spacer (-$grid-gutter-width/2)
 }
 
+/* Umbraco Forms adds and removes this class on fields, fieldsets and buttons as their conditions are met */
+.umbraco-forms-hidden {
+    display: none !important;
+}
+
 /* A page title in Umbraco Forms */
 .umbraco-forms-caption {
     padding: 0 $grid-gutter-width/2;

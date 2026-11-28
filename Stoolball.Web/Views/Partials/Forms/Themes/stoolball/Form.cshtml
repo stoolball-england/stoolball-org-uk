@@ -45,7 +45,7 @@
                         {
                             bool hidden = f.HasCondition && f.ConditionActionType == FieldConditionActionType.Show;
 
-                        <div class="form-group @Html.GetFormFieldWrapperClass(f.FieldTypeName) @f.CssClass" @{ if (hidden) { <text> style="display: none" </text>  } }>
+                        <div class="form-group @Html.GetFormFieldWrapperClass(f.FieldTypeName) @f.CssClass@(hidden ? " umbraco-forms-hidden" : string.Empty)">
 
                             @if (f.FieldType.GetType() != typeof(CheckBox) && f.FieldType.GetType() != typeof(RadioButtonList) && f.FieldType.GetType() != typeof(CheckBoxList))
                             {
