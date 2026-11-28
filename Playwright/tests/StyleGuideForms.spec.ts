@@ -87,6 +87,17 @@ test.describe("Style guide - forms section", { tag: "@Production" }, () => {
     }
   });
 
+  test("Shows and hides fields according to Umbraco Forms conditions", async ({
+    page,
+  }) => {
+    // The password field in "Example of all answer types" is shown unless the single choice is "Hide password field"
+    const password = page.locator(".umbraco-forms-field:has(input[type=password])").first();
+    await expect(password).toBeHidden();
+
+    await page.getByLabel("Option 1", { exact: true }).first().check();
+    await expect(password).toBeVisible();
+  });
+
   test("Passes AXE", async ({ page }) => {
     await expectNoAccessibilityViolations(
       page,
