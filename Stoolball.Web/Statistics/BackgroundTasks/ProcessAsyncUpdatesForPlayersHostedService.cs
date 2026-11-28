@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Stoolball.Data.Abstractions;
@@ -27,7 +28,7 @@ namespace Stoolball.Web.Statistics.BackgroundTasks
             _playerRepository = playerRepository ?? throw new ArgumentNullException(nameof(playerRepository));
         }
 
-        public async override Task PerformExecuteAsync(object state)
+        public async override Task PerformExecuteAsync(CancellationToken stoppingToken)
         {
             // Don't do anything if the site is not running.
             if (_runtimeState.Level != RuntimeLevel.Run)

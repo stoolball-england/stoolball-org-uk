@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using CsvHelper;
 using Humanizer;
@@ -49,7 +50,7 @@ namespace Stoolball.Web.Export
             _contactDetailsParser = contactDetailsParser ?? throw new ArgumentNullException(nameof(contactDetailsParser));
         }
 
-        public async override Task PerformExecuteAsync(object state)
+        public async override Task PerformExecuteAsync(CancellationToken stoppingToken)
         {
             // Don't do anything if the site is not running.
             if (_runtimeState.Level != RuntimeLevel.Run)

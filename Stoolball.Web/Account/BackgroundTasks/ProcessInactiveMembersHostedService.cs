@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Dapper;
 using Microsoft.Extensions.Logging;
@@ -39,7 +40,7 @@ namespace Stoolball.Web.Account.BackgroundTasks
             _verificationToken = verificationToken ?? throw new ArgumentNullException(nameof(verificationToken));
         }
 
-        public async override Task PerformExecuteAsync(object state)
+        public async override Task PerformExecuteAsync(CancellationToken stoppingToken)
         {
             // Don't do anything if the site is not running.
             if (_runtimeState.Level != RuntimeLevel.Run)

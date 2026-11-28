@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using CsvHelper;
 using Microsoft.AspNetCore.Hosting;
@@ -42,7 +43,7 @@ namespace Stoolball.Web.Export
             _matchListingDataSource = matchListingDataSource ?? throw new ArgumentNullException(nameof(matchListingDataSource));
         }
 
-        public async override Task PerformExecuteAsync(object state)
+        public async override Task PerformExecuteAsync(CancellationToken stoppingToken)
         {
             // Don't do anything if the site is not running.
             if (_runtimeState.Level != RuntimeLevel.Run)

@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Core" Version="17.5.3" />
+    <PackageReference Include="Umbraco.Cms.Core" Version="17.8.2" />
   </ItemGroup>
 
   <!-- The built extensions are not committed, so build them if they are missing, for example in a new clone of the repository.
