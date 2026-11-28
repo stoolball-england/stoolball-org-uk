@@ -370,47 +370,40 @@ function createBowlingScorecardEditor() {
       let newRow = rows[rows.length - 1].nextElementSibling;
       const fields = newRow.querySelectorAll("input,select,label,th");
       const attributes = ["name", "for", "id", "aria-labelledby"];
-      let ordinal,
-        rowNumber = rows.length + 1;
-      switch (rowNumber % 10) {
-        case 1:
-          ordinal = rowNumber === 11 ? rowNumber + "th" : rowNumber + "st";
-          break;
-        case 2:
-          ordinal = rowNumber === 12 ? rowNumber + "th" : rowNumber + "nd";
-          break;
-        case 3:
-          ordinal = rowNumber === 13 ? rowNumber + "th" : rowNumber + "rd";
-          break;
-        default:
-          ordinal = rowNumber + "th";
-      }
+      const rowNumber = rows.length + 1;
+      const ordinal = bowlingScorecardEditor.ordinalSuffixOf(rowNumber);
 
       for (let i = 0; i < fields.length; i++) {
         for (let j = 0; j < attributes.length; j++) {
           let value = fields[i].getAttribute(attributes[j]);
-          value = value.replace(/\[[0-9]+\]/, "[" + (rowNumber - 1) + "]");
-          value = value.replace(/--[0-9]+--/, "--" + (rowNumber - 1) + "--");
-          if (value) {
-            fields[i].setAttribute(attributes[j], value);
+          // Not every element has every attribute, so skip those that are missing
+          if (!value) {
+            continue;
           }
+          value = value.replace(/\[[0-9]+\]/g, "[" + (rowNumber - 1) + "]");
+          value = value.replace(/--[0-9]+--/g, "--" + (rowNumber - 1) + "--");
+          fields[i].setAttribute(attributes[j], value);
         }
 
-        if (fields[i].tagName === "LABEL") {
-          fields[i].innerText = fields[i].innerText.replace(
+        if (fields[i].classList.contains(ordinalBowlerLabelClass)) {
+          fields[i].textContent = fields[i].textContent.replace(
             /\[[0-9]+th\]/,
             ordinal
           );
         }
       }
       enableOver(newRow);
+      const bowlerField = newRow.querySelector("." + bowlerInputClass);
 
-      if (typeof stoolball.autocompletePlayer !== "undefined") {
-        stoolball.autocompletePlayer(fields[0]);
+      if (
+        typeof stoolball !== "undefined" &&
+        typeof stoolball.autocompletePlayer !== "undefined"
+      ) {
+        stoolball.autocompletePlayer(bowlerField);
       }
 
       // focus the first field
-      fields[0].focus();
+      bowlerField.focus();
     });
   });
 })();

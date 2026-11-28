@@ -92,6 +92,20 @@ foreach ($testProject in Get-ChildItem $projectRoot -Directory -Filter "*.UnitTe
     }
 }
 
+# Run the Jest tests for the JavaScript and stop if any fail, before the slower Playwright tests
+Push-Location $projectRoot
+npm ci
+$jestExitCode = $LASTEXITCODE
+if ($jestExitCode -eq 0) {
+    npx jest
+    $jestExitCode = $LASTEXITCODE
+}
+Pop-Location
+if ($jestExitCode -ne 0) {
+    Write-Error "Jest tests failed, so the site has not been deployed."
+    exit $jestExitCode
+}
+
 # Run the full Playwright test suite against the site that was just built, and stop if any tests fail
 if (!$SkipPlaywright) {
     $siteLog = Join-Path ([IO.Path]::GetTempPath()) "Push-UmbracoCloud-site.log"
