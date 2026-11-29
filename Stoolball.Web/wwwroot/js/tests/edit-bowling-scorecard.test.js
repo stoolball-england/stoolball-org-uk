@@ -25,11 +25,20 @@ function setUpPage(existingBowlers) {
     <script type="text/x-template" id="over-template"><table>${overRow(0, "")}</table></script>`;
 }
 
+// Run only the DOMContentLoaded handler of this copy of the script. Dispatching the event would also run the handlers
+// of copies loaded earlier, attaching several editors to the same page.
 function loadScript() {
+  const addEventListener = jest
+    .spyOn(window, "addEventListener")
+    .mockImplementation(() => {});
   jest.isolateModules(() => {
     require("../edit-bowling-scorecard");
   });
-  window.dispatchEvent(new Event("DOMContentLoaded"));
+  const [, onDOMContentLoaded] = addEventListener.mock.calls.find(
+    ([type]) => type === "DOMContentLoaded"
+  );
+  addEventListener.mockRestore();
+  onDOMContentLoaded();
 }
 
 describe("edit-bowling-scorecard.js", () => {
@@ -155,6 +164,36 @@ describe("edit-bowling-scorecard.js", () => {
       expect(document.activeElement.name).toBe(
         "CurrentInnings.OversBowledSearch[1].BowledBy"
       );
+    });
+
+    it("enables the new row when the bowler is copied from two rows above", () => {
+      setUpPage(["Jane", "Sam"]);
+      loadScript();
+
+      clickAddOver();
+
+      const newRow = document.querySelectorAll("tbody > tr")[2];
+      expect(newRow.querySelector(".scorecard__player-name").value).toBe(
+        "Jane"
+      );
+      expect(newRow.querySelector(".scorecard__balls").disabled).toBe(false);
+      expect(
+        document.querySelector(".bowling-scorecard-editor__add-over").disabled
+      ).toBe(false);
+    });
+
+    it("leaves the new row disabled when there is no bowler to copy", () => {
+      setUpPage(["Jane"]);
+      loadScript();
+
+      clickAddOver();
+
+      const newRow = document.querySelectorAll("tbody > tr")[1];
+      expect(newRow.querySelector(".scorecard__player-name").value).toBe("");
+      expect(newRow.querySelector(".scorecard__balls").disabled).toBe(true);
+      expect(
+        document.querySelector(".bowling-scorecard-editor__add-over").disabled
+      ).toBe(true);
     });
   });
 });

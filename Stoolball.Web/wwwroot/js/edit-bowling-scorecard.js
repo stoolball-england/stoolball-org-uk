@@ -160,6 +160,9 @@ function createBowlingScorecardEditor() {
       if (!fourUp || fourUp === twoUp) {
         e.target.value = twoUp;
         e.target.select();
+
+        // Setting the value from script does not fire a change event, so enable the rest of the row here
+        enableOver(e.target.closest("tr"));
       }
     }
 
