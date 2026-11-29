@@ -21,7 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Remove="compilerconfig.json" />
     <Content Remove="wwwroot\css\account.scss" />
     <Content Remove="wwwroot\css\autocomplete.scss" />
     <Content Remove="wwwroot\css\base.scss" />
@@ -104,7 +103,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="compilerconfig.json" />
     <None Include="wwwroot\css\account.scss" />
     <None Include="wwwroot\css\autocomplete.scss" />
     <None Include="wwwroot\css\base.scss" />

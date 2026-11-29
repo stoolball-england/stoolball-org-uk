@@ -23,6 +23,28 @@
 			  Condition="!Exists('$(ProjectDir)wwwroot\js\lib\bootstrap\%(RecursiveDir)%(Filename)%(Extension)')" />
 	</Target>
 
+	<!-- Compile SCSS files to CSS, when any of the files that affect the CSS have changed since it was last compiled.
+       This file is not copied to Umbraco Cloud, which cannot run npm, so the compiled CSS is deployed instead. -->
+	<ItemGroup>
+		<StoolballScss Include="$(MSBuildThisFileDirectory)wwwroot\css\*.scss" />
+		<StoolballScssInput Include="@(StoolballScss);$(MSBuildThisFileDirectory)..\Scripts\build-css.mjs;$(MSBuildThisFileDirectory)..\package-lock.json" />
+		<!-- Files starting with _ are partials, which are only compiled as part of the files that import them -->
+		<StoolballScssEntryPoint Include="@(StoolballScss)" Exclude="$(MSBuildThisFileDirectory)wwwroot\css\_*.scss" />
+		<StoolballCssOutput Include="@(StoolballScssEntryPoint->'%(RootDir)%(Directory)%(Filename).css');@(StoolballScssEntryPoint->'%(RootDir)%(Directory)%(Filename).min.css')" />
+
+		<!-- Visual Studio skips the build if it thinks nothing has changed, so tell it about these files too -->
+		<UpToDateCheckInput Include="@(StoolballScssInput)" Set="StoolballCss" />
+		<UpToDateCheckOutput Include="@(StoolballCssOutput)" Set="StoolballCss" />
+	</ItemGroup>
+	<Target Name="StoolballCompileScss" BeforeTargets="BeforeBuild" Inputs="@(StoolballScssInput)" Outputs="@(StoolballCssOutput)">
+		<Error Text="sass npm package not found. Run npm install." Condition="!Exists('$(MSBuildThisFileDirectory)..\node_modules\sass\')" />
+		<Exec Command="npm run build:css" WorkingDirectory="$(MSBuildThisFileDirectory).." />
+		<!-- wwwroot was evaluated before these files existed if this is the first build, so add them for this build -->
+		<ItemGroup>
+			<Content Include="wwwroot\css\*.css" Exclude="@(Content)" />
+		</ItemGroup>
+	</Target>
+
 	<Target Name="StoolballCopyFilesFromUmbracoCloud" BeforeTargets="BeforeBuild">
 		<!-- Copy files source-controlled in the .UmbracoCloud repo, if that repo is present -->
 		<ItemGroup>
