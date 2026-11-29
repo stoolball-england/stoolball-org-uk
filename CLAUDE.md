@@ -47,6 +47,16 @@ dotnet test ./Stoolball.Data.SqlServer.IntegrationTests/Stoolball.Data.SqlServer
 Remove the container afterwards with `docker rm -f integration-tests-sql`. Never commit the
 password.
 
+## Compiling SCSS
+
+The `.css` files in `Stoolball.Web/wwwroot/css` are compiled from the `.scss` files there and
+ignored by git. Never edit them directly.
+
+After changing an `.scss` file, or switching to a branch that changes one, run
+`npm run build:css` from the repository root before testing. `dotnet build` also does this,
+but a site that is already running keeps serving the old CSS until it is compiled. If the
+build reports that `sass` is missing, run `npm install`.
+
 ## Build warnings
 
 When you write new code, resolve any build warnings it introduces (for example nullable

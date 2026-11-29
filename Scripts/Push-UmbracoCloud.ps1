@@ -66,6 +66,17 @@ if ($npmExitCode -ne 0) {
     exit $npmExitCode
 }
 
+# Compile the SCSS files. The build below does this too if they have changed, but compile them regardless so that out-of-date
+# CSS is never deployed. The output is copied to the Umbraco Cloud repository below, because Umbraco Cloud cannot run npm.
+Push-Location $projectRoot
+npm run build:css
+$npmExitCode = $LASTEXITCODE
+Pop-Location
+if ($npmExitCode -ne 0) {
+    Write-Error "The SCSS files did not compile, so the site has not been deployed."
+    exit $npmExitCode
+}
+
 # Build the code - it gets built anyway during deploy but this validates it builds before pushing, and will execute any MSBuild steps
 foreach ($folder in $foldersToCopy) {
     $folderPath = Resolve-Path (Join-Path $projectRoot -ChildPath $folder)
@@ -150,7 +161,7 @@ foreach ($folder in $foldersToCopy) {
     }
 
     robocopy $folderPath $cloudRoot\src\$folder `
-        /IF *.cs *.csproj *.cshtml *.uda *.css *.html *.js package.manifest umbraco-package.json en-*.xml *.png *.gif *.jpg *.svg *.ico *.woff *.woff2 *.lic *.sql appsettings.json appsettings.Production.json compilerconfig.json web.release.config robots.txt `
+        /IF *.cs *.csproj *.cshtml *.uda *.css *.html *.js package.manifest umbraco-package.json en-*.xml *.png *.gif *.jpg *.svg *.ico *.woff *.woff2 *.lic *.sql appsettings.json appsettings.Production.json web.release.config robots.txt `
         /XF member-group__*.uda *.test.js umbraco-cloud.json `
         /S `
         /XD $folderPath\obj $folderPath\bin $folderPath\node_modules $folderPath\Backoffice $folderPath\sass $folderPath\App_Data $folderPath\wwwroot\media `
