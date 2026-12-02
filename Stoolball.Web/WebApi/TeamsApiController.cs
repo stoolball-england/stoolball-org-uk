@@ -20,20 +20,27 @@ namespace Stoolball.Web.WebApi
 
         [HttpGet]
         [Route("api/teams/autocomplete")]
-        public async Task<AutocompleteResultSet> Autocomplete([FromQuery] string query, [FromQuery] string[] not, [FromQuery] string[] teamType, [FromQuery] bool includeClubTeams = true, [FromQuery] AutoCompleteDataType data = AutoCompleteDataType.Id)
+        public async Task<ActionResult<AutocompleteResultSet>> Autocomplete([FromQuery] string? query, [FromQuery] string[] not, [FromQuery] string[]? teamType, [FromQuery] bool includeClubTeams = true, [FromQuery] AutoCompleteDataType data = AutoCompleteDataType.Id)
         {
             if (not is null)
             {
                 throw new ArgumentNullException(nameof(not));
             }
 
-            if (teamType is null)
+            if (string.IsNullOrWhiteSpace(query))
             {
-                throw new ArgumentNullException(nameof(teamType));
+                return BadRequest();
             }
 
-            var teamQuery = new TeamFilter { Query = query };
+            var teamTypes = (teamType ?? []).Select(x => Enum.TryParse<TeamType>(x, out var parsedType) ? parsedType : (TeamType?)null).OfType<TeamType>().ToList();
+            if (teamTypes.Count == 0)
+            {
+                return BadRequest();
+            }
+
+            var teamQuery = new TeamFilter { Query = query.Trim() };
             teamQuery.IncludeClubTeams = includeClubTeams;
+            teamQuery.TeamTypes.AddRange(teamTypes.Select(x => (TeamType?)x));
 
             foreach (var guid in not)
             {
@@ -46,14 +53,6 @@ namespace Stoolball.Web.WebApi
                 catch (FormatException)
                 {
                     // ignore that one
-                }
-            }
-
-            foreach (var unparsedType in teamType)
-            {
-                if (Enum.TryParse<TeamType>(unparsedType, out var parsedType))
-                {
-                    teamQuery.TeamTypes.Add(parsedType);
                 }
             }
 

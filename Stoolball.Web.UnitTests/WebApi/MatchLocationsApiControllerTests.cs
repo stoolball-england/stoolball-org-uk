@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Stoolball.Data.Abstractions;
 using Stoolball.MatchLocations;
@@ -47,7 +48,8 @@ namespace Stoolball.Web.UnitTests.WebApi
 
         public static TheoryData<string> Endpoints { get; } = new() { "autocomplete", "map" };
 
-        private Task CallEndpoint(string endpoint, string? query = null, string[]? not = null, string[]? teamType = null, bool? hasActiveTeams = null, Guid? season = null)
+        // The autocomplete endpoint requires a query, so default to one
+        private Task CallEndpoint(string endpoint, string? query = "example", string[]? not = null, string[]? teamType = null, bool? hasActiveTeams = null, Guid? season = null)
         {
             var controller = CreateController();
             return endpoint == "autocomplete"
@@ -66,10 +68,36 @@ namespace Stoolball.Web.UnitTests.WebApi
         }
 
         [Theory]
-        [MemberData(nameof(Endpoints))]
-        public async Task No_parameters_gives_unfiltered_query(string endpoint)
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("\t ")]
+        public async Task Autocomplete_with_missing_or_whitespace_query_returns_BadRequest_without_querying(string? query)
         {
-            await CallEndpoint(endpoint);
+            var controller = CreateController();
+
+            var result = await controller.Autocomplete(query);
+
+            Assert.IsType<BadRequestResult>(result.Result);
+            _locationDataSource.Verify(x => x.ReadMatchLocations(It.IsAny<MatchLocationFilter>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Autocomplete_query_is_trimmed()
+        {
+            var controller = CreateController();
+
+            await controller.Autocomplete("  example ground ");
+
+            Assert.Equal("example ground", _filterUsed!.Query);
+        }
+
+        [Fact]
+        public async Task Map_with_no_parameters_gives_unfiltered_query()
+        {
+            var controller = CreateController();
+
+            await controller.Map();
 
             Assert.Null(_filterUsed!.Query);
             Assert.Null(_filterUsed.HasActiveTeams);
@@ -115,9 +143,9 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            var result = await controller.Autocomplete();
+            var result = await controller.Autocomplete("example");
 
-            Assert.Empty(result.suggestions);
+            Assert.Empty(result.Value!.suggestions);
         }
 
         [Fact]
@@ -127,9 +155,9 @@ namespace Stoolball.Web.UnitTests.WebApi
             SetupLocations(location);
             var controller = CreateController();
 
-            var result = await controller.Autocomplete();
+            var result = await controller.Autocomplete("example");
 
-            var suggestion = Assert.Single(result.suggestions);
+            var suggestion = Assert.Single(result.Value!.suggestions);
             Assert.Equal(location.NameAndLocalityOrTownIfDifferent(), suggestion.value);
             Assert.Contains("Exampleton", suggestion.value);
             Assert.Equal(location.MatchLocationId.ToString(), suggestion.data);

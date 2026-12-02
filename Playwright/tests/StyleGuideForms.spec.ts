@@ -110,6 +110,21 @@ test.describe("Style guide - forms section", { tag: "@Production" }, () => {
     await expect(password).toBeVisible();
   });
 
+  test("Team autocomplete fields request a team type, which the API requires", async ({
+    page,
+    request,
+  }) => {
+    const fields = page.locator('input[data-url^="/api/teams/autocomplete"]');
+    await expect(fields).toHaveCount(2);
+
+    for (const field of await fields.all()) {
+      const url = (await field.getAttribute("data-url")) ?? "";
+      expect(url).toContain("teamType=");
+      const response = await request.get(url + "&query=a");
+      expect(response.status()).toBe(200);
+    }
+  });
+
   test("Passes AXE", async ({ page }) => {
     await expectNoAccessibilityViolations(
       page,

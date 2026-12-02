@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Stoolball.Data.Abstractions;
 using Stoolball.Statistics;
@@ -15,6 +16,7 @@ namespace Stoolball.Web.UnitTests.WebApi
     {
         private readonly Mock<IPlayerDataSource> _playerDataSource = new();
         private PlayerFilter? _filterUsed;
+        private readonly string _teamId = Guid.NewGuid().ToString();
 
         public PlayersApiControllerTests()
         {
@@ -56,15 +58,46 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await Assert.ThrowsAsync<ArgumentNullException>(async () => await controller.Autocomplete("query", null!, []));
+            await Assert.ThrowsAsync<ArgumentNullException>(async () => await controller.Autocomplete("query", null!, [_teamId]));
         }
 
-        [Fact]
-        public async Task Null_teams_throws_ArgumentNullException()
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("\t ")]
+        public async Task Missing_or_whitespace_query_returns_BadRequest_without_querying(string? query)
         {
             var controller = CreateController();
 
-            await Assert.ThrowsAsync<ArgumentNullException>(async () => await controller.Autocomplete("query", [], null!));
+            var result = await controller.Autocomplete(query, [], [_teamId]);
+
+            Assert.IsType<BadRequestResult>(result.Result);
+            _playerDataSource.Verify(x => x.ReadPlayerIdentities(It.IsAny<PlayerFilter>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Query_is_trimmed()
+        {
+            var controller = CreateController();
+
+            await controller.Autocomplete("  john smith ", [], [_teamId]);
+
+            Assert.Equal("john smith", _filterUsed!.Query);
+        }
+
+        public static TheoryData<string[]?> MissingTeams => [null, [], ["not-a-guid", null!]];
+
+        [Theory]
+        [MemberData(nameof(MissingTeams))]
+        public async Task Missing_or_invalid_teams_returns_BadRequest_without_querying(string[]? teams)
+        {
+            var controller = CreateController();
+
+            var result = await controller.Autocomplete("query", [], teams);
+
+            Assert.IsType<BadRequestResult>(result.Result);
+            _playerDataSource.Verify(x => x.ReadPlayerIdentities(It.IsAny<PlayerFilter>()), Times.Never);
         }
 
         [Fact]
@@ -72,7 +105,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("john", [], []);
+            await controller.Autocomplete("john", [], [_teamId]);
 
             Assert.Equal("john", _filterUsed!.Query);
         }
@@ -82,7 +115,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("john", [], []);
+            await controller.Autocomplete("john", [], [_teamId]);
 
             Assert.True(_filterUsed!.IncludePlayersAndIdentitiesLinkedToAMember);
             Assert.True(_filterUsed.IncludePlayersAndIdentitiesWithMultipleIdentities);
@@ -93,7 +126,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("john", [], [], includeLinkedToMember: false, includeMultipleIdentities: false);
+            await controller.Autocomplete("john", [], [_teamId], includeLinkedToMember: false, includeMultipleIdentities: false);
 
             Assert.False(_filterUsed!.IncludePlayersAndIdentitiesLinkedToAMember);
             Assert.False(_filterUsed.IncludePlayersAndIdentitiesWithMultipleIdentities);
@@ -106,7 +139,7 @@ namespace Stoolball.Web.UnitTests.WebApi
             var second = Guid.NewGuid();
             var controller = CreateController();
 
-            await controller.Autocomplete("john", [first.ToString(), "not-a-guid", null!, second.ToString()], []);
+            await controller.Autocomplete("john", [first.ToString(), "not-a-guid", null!, second.ToString()], [_teamId]);
 
             Assert.Equal([first, second], _filterUsed!.ExcludePlayerIdentityIds);
         }
@@ -128,9 +161,9 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("john", [], []);
+            var result = await controller.Autocomplete("john", [], [_teamId]);
 
-            Assert.Empty(result.suggestions);
+            Assert.Empty(result.Value!.suggestions);
         }
 
         [Fact]
@@ -140,9 +173,9 @@ namespace Stoolball.Web.UnitTests.WebApi
             SetupIdentities(identity);
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("john", [], []);
+            var result = await controller.Autocomplete("john", [], [_teamId]);
 
-            var suggestion = Assert.Single(result.suggestions);
+            var suggestion = Assert.Single(result.Value!.suggestions);
             Assert.Equal("John Smith", suggestion.value);
             Assert.Equal(identity.Player!.PlayerId.ToString(), Property(suggestion.data, "playerId"));
             Assert.Equal(identity.PlayerIdentityId.ToString(), Property(suggestion.data, "playerIdentityId"));
@@ -158,13 +191,11 @@ namespace Stoolball.Web.UnitTests.WebApi
             SetupIdentities(identity);
             var controller = CreateController();
 
-            var noTeam = await controller.Autocomplete("john", [], []);
             var oneTeam = await controller.Autocomplete("john", [], [Guid.NewGuid().ToString()]);
             var twoTeams = await controller.Autocomplete("john", [], [Guid.NewGuid().ToString(), Guid.NewGuid().ToString()]);
 
-            Assert.Equal("5 matches for Example team 2020–23", Property(noTeam.suggestions.Single().data, "playerRecord"));
-            Assert.Equal("5 matches 2020–23", Property(oneTeam.suggestions.Single().data, "playerRecord"));
-            Assert.Equal("5 matches for Example team 2020–23", Property(twoTeams.suggestions.Single().data, "playerRecord"));
+            Assert.Equal("5 matches 2020–23", Property(oneTeam.Value!.suggestions.Single().data, "playerRecord"));
+            Assert.Equal("5 matches for Example team 2020–23", Property(twoTeams.Value!.suggestions.Single().data, "playerRecord"));
         }
 
         [Fact]
@@ -178,7 +209,7 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var result = await controller.Autocomplete("john", [], [Guid.NewGuid().ToString()]);
 
-            Assert.Equal("1 match 2020", Property(result.suggestions.Single().data, "playerRecord"));
+            Assert.Equal("1 match 2020", Property(result.Value!.suggestions.Single().data, "playerRecord"));
         }
 
         [Fact]
@@ -193,7 +224,7 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var result = await controller.Autocomplete("john", [], [Guid.NewGuid().ToString()]);
 
-            Assert.Equal("0 matches", Property(result.suggestions.Single().data, "playerRecord"));
+            Assert.Equal("0 matches", Property(result.Value!.suggestions.Single().data, "playerRecord"));
         }
 
         [Fact]
@@ -206,7 +237,7 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var result = await controller.Autocomplete("john", [], [Guid.NewGuid().ToString()]);
 
-            Assert.Equal("5 matches 2020–", Property(result.suggestions.Single().data, "playerRecord"));
+            Assert.Equal("5 matches 2020–", Property(result.Value!.suggestions.Single().data, "playerRecord"));
         }
     }
 }

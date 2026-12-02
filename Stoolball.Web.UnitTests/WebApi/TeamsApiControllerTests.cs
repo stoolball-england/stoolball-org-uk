@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Stoolball.Data.Abstractions;
 using Stoolball.Teams;
@@ -35,15 +36,46 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await Assert.ThrowsAsync<ArgumentNullException>(async () => await controller.Autocomplete("query", null!, []));
+            await Assert.ThrowsAsync<ArgumentNullException>(async () => await controller.Autocomplete("query", null!, ["Regular"]));
         }
 
-        [Fact]
-        public async Task Null_teamType_throws_ArgumentNullException()
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("\t ")]
+        public async Task Missing_or_whitespace_query_returns_BadRequest_without_querying(string? query)
         {
             var controller = CreateController();
 
-            await Assert.ThrowsAsync<ArgumentNullException>(async () => await controller.Autocomplete("query", [], null!));
+            var result = await controller.Autocomplete(query, [], ["Regular"]);
+
+            Assert.IsType<BadRequestResult>(result.Result);
+            _teamDataSource.Verify(x => x.ReadTeams(It.IsAny<TeamFilter>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Query_is_trimmed()
+        {
+            var controller = CreateController();
+
+            await controller.Autocomplete("  example team ", [], ["Regular"]);
+
+            Assert.Equal("example team", _filterUsed!.Query);
+        }
+
+        public static TheoryData<string[]?> MissingTeamTypes => [null, [], ["NotATeamType", null!]];
+
+        [Theory]
+        [MemberData(nameof(MissingTeamTypes))]
+        public async Task Missing_or_invalid_teamType_returns_BadRequest_without_querying(string[]? teamType)
+        {
+            var controller = CreateController();
+
+            var result = await controller.Autocomplete("query", [], teamType);
+
+            Assert.IsType<BadRequestResult>(result.Result);
+            _teamDataSource.Verify(x => x.ReadTeams(It.IsAny<TeamFilter>()), Times.Never);
         }
 
         [Fact]
@@ -51,7 +83,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("example", [], []);
+            await controller.Autocomplete("example", [], ["Regular"]);
 
             Assert.Equal("example", _filterUsed!.Query);
         }
@@ -61,7 +93,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("example", [], []);
+            await controller.Autocomplete("example", [], ["Regular"]);
 
             Assert.True(_filterUsed!.IncludeClubTeams);
         }
@@ -71,7 +103,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("example", [], [], includeClubTeams: false);
+            await controller.Autocomplete("example", [], ["Regular"], includeClubTeams: false);
 
             Assert.False(_filterUsed!.IncludeClubTeams);
         }
@@ -84,7 +116,7 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var controller = CreateController();
 
-            await controller.Autocomplete("example", [first.ToString(), "not-a-guid", null!, second.ToString()], []);
+            await controller.Autocomplete("example", [first.ToString(), "not-a-guid", null!, second.ToString()], ["Regular"]);
 
             Assert.Equal([first, second], _filterUsed!.ExcludeTeamIds);
         }
@@ -104,9 +136,9 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("example", [], []);
+            var result = await controller.Autocomplete("example", [], ["Regular"]);
 
-            Assert.Empty(result.suggestions);
+            Assert.Empty(result.Value!.suggestions);
         }
 
         [Fact]
@@ -117,9 +149,9 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("example", [], []);
+            var result = await controller.Autocomplete("example", [], ["Regular"]);
 
-            var suggestion = Assert.Single(result.suggestions);
+            var suggestion = Assert.Single(result.Value!.suggestions);
             Assert.Equal("Example team", suggestion.value);
             Assert.Equal(team.TeamId.ToString(), suggestion.data);
         }
@@ -132,9 +164,9 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("example", [], [], data: AutoCompleteDataType.Route);
+            var result = await controller.Autocomplete("example", [], ["Regular"], data: AutoCompleteDataType.Route);
 
-            var suggestion = Assert.Single(result.suggestions);
+            var suggestion = Assert.Single(result.Value!.suggestions);
             Assert.Equal("example-team", suggestion.data);
         }
 
@@ -146,9 +178,9 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("example", [], []);
+            var result = await controller.Autocomplete("example", [], ["Regular"]);
 
-            Assert.Equal("Example team (no longer active)", result.suggestions.Single().value);
+            Assert.Equal("Example team (no longer active)", result.Value!.suggestions.Single().value);
         }
 
         [Fact]
@@ -160,9 +192,9 @@ namespace Stoolball.Web.UnitTests.WebApi
 
             var controller = CreateController();
 
-            var result = await controller.Autocomplete("team", [], []);
+            var result = await controller.Autocomplete("team", [], ["Regular"]);
 
-            Assert.Equal(["Team A", "Team B"], result.suggestions.Select(x => x.value));
+            Assert.Equal(["Team A", "Team B"], result.Value!.suggestions.Select(x => x.value));
         }
     }
 }

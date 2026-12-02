@@ -20,9 +20,14 @@ namespace Stoolball.Web.WebApi
 
         [HttpGet]
         [Route("api/locations/autocomplete")]
-        public async Task<AutocompleteResultSet> Autocomplete([FromQuery] string? query = null, [FromQuery] string[]? not = null, [FromQuery] string[]? teamType = null, [FromQuery] bool? hasActiveTeams = null, [FromQuery] Guid? season = null)
+        public async Task<ActionResult<AutocompleteResultSet>> Autocomplete([FromQuery] string? query = null, [FromQuery] string[]? not = null, [FromQuery] string[]? teamType = null, [FromQuery] bool? hasActiveTeams = null, [FromQuery] Guid? season = null)
         {
-            var locations = await QueryMatchLocations(query, not, hasActiveTeams, teamType, season).ConfigureAwait(false);
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                return BadRequest();
+            }
+
+            var locations = await QueryMatchLocations(query.Trim(), not, hasActiveTeams, teamType, season).ConfigureAwait(false);
 
             return new AutocompleteResultSet
             {

@@ -21,10 +21,10 @@ namespace Stoolball.Web.WebApi
 
         [HttpGet]
         [Route("api/players/autocomplete")]
-        public async Task<AutocompleteResultSet> Autocomplete(
-            [FromQuery] string query,
+        public async Task<ActionResult<AutocompleteResultSet>> Autocomplete(
+            [FromQuery] string? query,
             [FromQuery] string[] not,
-            [FromQuery] string[] teams,
+            [FromQuery] string[]? teams,
             [FromQuery] bool includeLinkedToMember = true,
             [FromQuery] bool includeMultipleIdentities = true)
         {
@@ -33,14 +33,23 @@ namespace Stoolball.Web.WebApi
                 throw new ArgumentNullException(nameof(not));
             }
 
-            if (teams is null)
+            // Without a query the search returns every player identity in the team, and without a team every player identity
+            // on the site. Both are slow and return a very large result.
+            if (string.IsNullOrWhiteSpace(query))
             {
-                throw new ArgumentNullException(nameof(teams));
+                return BadRequest();
             }
 
-            var playerFilter = new PlayerFilter { Query = query };
+            var teamIds = (teams ?? []).Select(x => Guid.TryParse(x, out var teamId) ? teamId : (Guid?)null).OfType<Guid>().ToList();
+            if (teamIds.Count == 0)
+            {
+                return BadRequest();
+            }
+
+            var playerFilter = new PlayerFilter { Query = query.Trim() };
             playerFilter.IncludePlayersAndIdentitiesLinkedToAMember = includeLinkedToMember;
             playerFilter.IncludePlayersAndIdentitiesWithMultipleIdentities = includeMultipleIdentities;
+            playerFilter.TeamIds.AddRange(teamIds);
 
             foreach (var guid in not)
             {
@@ -56,19 +65,6 @@ namespace Stoolball.Web.WebApi
                 }
             }
 
-            foreach (var guid in teams)
-            {
-                if (guid == null) continue;
-
-                try
-                {
-                    playerFilter.TeamIds.Add(new Guid(guid));
-                }
-                catch (FormatException)
-                {
-                    // ignore that one
-                }
-            }
             var players = await _playerDataSource.ReadPlayerIdentities(playerFilter).ConfigureAwait(false);
             return new AutocompleteResultSet
             {

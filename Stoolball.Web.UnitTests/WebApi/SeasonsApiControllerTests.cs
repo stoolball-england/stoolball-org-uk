@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Stoolball.Competitions;
 using Stoolball.Data.Abstractions;
@@ -36,20 +37,48 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete("example");
+            await controller.Autocomplete("example", ["LeagueMatch"]);
 
             Assert.Equal("example", _filterUsed!.Query);
         }
 
-        [Fact]
-        public async Task No_parameters_gives_unfiltered_query()
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("\t ")]
+        public async Task Missing_or_whitespace_query_returns_BadRequest_without_querying(string? query)
         {
             var controller = CreateController();
 
-            await controller.Autocomplete();
+            var result = await controller.Autocomplete(query, ["LeagueMatch"]);
 
-            Assert.Null(_filterUsed!.Query);
-            Assert.Empty(_filterUsed.MatchTypes);
+            Assert.IsType<BadRequestResult>(result.Result);
+            _seasonDataSource.Verify(x => x.ReadSeasons(It.IsAny<CompetitionFilter>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task Query_is_trimmed()
+        {
+            var controller = CreateController();
+
+            await controller.Autocomplete("  example league ", ["LeagueMatch"]);
+
+            Assert.Equal("example league", _filterUsed!.Query);
+        }
+
+        public static TheoryData<string[]?> MissingMatchTypes => [null, [], ["NotAMatchType", null!]];
+
+        [Theory]
+        [MemberData(nameof(MissingMatchTypes))]
+        public async Task Missing_or_invalid_matchType_returns_BadRequest_without_querying(string[]? matchType)
+        {
+            var controller = CreateController();
+
+            var result = await controller.Autocomplete("example", matchType);
+
+            Assert.IsType<BadRequestResult>(result.Result);
+            _seasonDataSource.Verify(x => x.ReadSeasons(It.IsAny<CompetitionFilter>()), Times.Never);
         }
 
         [Fact]
@@ -57,7 +86,7 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            await controller.Autocomplete(matchType: ["leaguematch", "NotAMatchType", null!, "KnockoutMatch"]);
+            await controller.Autocomplete("example", matchType: ["leaguematch", "NotAMatchType", null!, "KnockoutMatch"]);
 
             Assert.Equal([MatchType.LeagueMatch, MatchType.KnockoutMatch], _filterUsed!.MatchTypes);
         }
@@ -67,9 +96,9 @@ namespace Stoolball.Web.UnitTests.WebApi
         {
             var controller = CreateController();
 
-            var result = await controller.Autocomplete();
+            var result = await controller.Autocomplete("example", matchType: ["LeagueMatch"]);
 
-            Assert.Empty(result.suggestions);
+            Assert.Empty(result.Value!.suggestions);
         }
 
         [Fact]
@@ -80,9 +109,9 @@ namespace Stoolball.Web.UnitTests.WebApi
             _seasonDataSource.Setup(x => x.ReadSeasons(It.IsAny<CompetitionFilter>())).ReturnsAsync([first, second]);
             var controller = CreateController();
 
-            var result = await controller.Autocomplete();
+            var result = await controller.Autocomplete("example", matchType: ["LeagueMatch"]);
 
-            var suggestions = result.suggestions.ToList();
+            var suggestions = result.Value!.suggestions.ToList();
             Assert.Equal(2, suggestions.Count);
             Assert.Equal(first.SeasonFullName(), suggestions[0].value);
             Assert.Equal(first.SeasonId.ToString(), suggestions[0].data);

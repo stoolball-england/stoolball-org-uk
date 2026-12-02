@@ -19,25 +19,21 @@ namespace Stoolball.Web.WebApi
 
         [HttpGet]
         [Route("api/seasons/autocomplete")]
-        public async Task<AutocompleteResultSet> Autocomplete([FromQuery] string? query = null, [FromQuery] string[]? matchType = null)
+        public async Task<ActionResult<AutocompleteResultSet>> Autocomplete([FromQuery] string? query = null, [FromQuery] string[]? matchType = null)
         {
-            var competitionQuery = new CompetitionFilter { Query = query };
-            if (matchType != null)
+            if (string.IsNullOrWhiteSpace(query))
             {
-                foreach (var mt in matchType)
-                {
-                    if (mt == null) continue;
-
-                    try
-                    {
-                        competitionQuery.MatchTypes.Add((MatchType)Enum.Parse(typeof(MatchType), mt, true));
-                    }
-                    catch (ArgumentException)
-                    {
-                        // ignore that one
-                    }
-                }
+                return BadRequest();
             }
+
+            var matchTypes = (matchType ?? []).Select(x => Enum.TryParse<MatchType>(x, true, out var parsedType) ? parsedType : (MatchType?)null).OfType<MatchType>().ToList();
+            if (matchTypes.Count == 0)
+            {
+                return BadRequest();
+            }
+
+            var competitionQuery = new CompetitionFilter { Query = query.Trim() };
+            competitionQuery.MatchTypes.AddRange(matchTypes);
 
             var seasons = await _seasonDataSource.ReadSeasons(competitionQuery).ConfigureAwait(false);
             return new AutocompleteResultSet
